@@ -3699,6 +3699,63 @@ function applyChartTheme() {
 applyChartTheme();
 Chart.defaults.font.family = "'Inter', sans-serif";
 
+// Lightweight Chart.js plugin to render value labels on line points and bars
+const dataLabelsPlugin = {
+  id: 'dataLabels',
+  afterDatasetsDraw(chart, args, pluginOptions) {
+    const type = chart.config.type;
+    if (type !== 'line' && type !== 'bar') return;
+    if (pluginOptions && pluginOptions.enabled === false) return;
+
+    const { ctx, data, chartArea } = chart;
+    const isHorizontal = chart.options.indexAxis === 'y';
+    const formatter = (pluginOptions && typeof pluginOptions.formatter === 'function')
+      ? pluginOptions.formatter
+      : (v) => (typeof v === 'number' ? v.toLocaleString() : String(v));
+
+    ctx.save();
+    ctx.font = "600 11px 'Inter', sans-serif";
+    ctx.fillStyle = Chart.defaults.color;
+
+    data.datasets.forEach((dataset, datasetIndex) => {
+      const meta = chart.getDatasetMeta(datasetIndex);
+      if (meta.hidden) return;
+
+      meta.data.forEach((element, index) => {
+        const raw = dataset.data[index];
+        if (raw === null || raw === undefined) return;
+        const text = formatter(raw, { chart, dataset, datasetIndex, dataIndex: index });
+        if (!text) return;
+
+        if (type === 'line') {
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'bottom';
+          const y = Math.max(chartArea.top + 12, element.y - 6);
+          ctx.fillText(text, element.x, y);
+        } else if (isHorizontal) {
+          const textWidth = ctx.measureText(text).width;
+          ctx.textBaseline = 'middle';
+          if (element.x + 6 + textWidth <= chart.width - 4) {
+            ctx.textAlign = 'left';
+            ctx.fillText(text, element.x + 6, element.y);
+          } else {
+            ctx.textAlign = 'right';
+            ctx.fillText(text, element.x - 6, element.y);
+          }
+        } else {
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'bottom';
+          const y = Math.max(chartArea.top + 12, element.y - 4);
+          ctx.fillText(text, element.x, y);
+        }
+      });
+    });
+
+    ctx.restore();
+  }
+};
+Chart.register(dataLabelsPlugin);
+
 // Theme-aware separator for doughnut slices: a subtle dark gap on dark panels,
 // a thin white gap on light ones. Read fresh so it follows the active theme.
 function doughnutSliceBorder() {
@@ -4761,6 +4818,7 @@ function renderTrafficChart() {
       scales: {
         y: {
           beginAtZero: true,
+          grace: '15%',
           ticks: { precision: 0 }
         }
       }
@@ -4858,7 +4916,7 @@ function renderPathsChart() {
         legend: { display: false }
       },
       scales: {
-        x: { beginAtZero: true, ticks: { precision: 0 } },
+        x: { beginAtZero: true, grace: '15%', ticks: { precision: 0 } },
         y: {
           ticks: {
             callback: function(value) {
@@ -4908,7 +4966,7 @@ function renderIpsChart() {
         legend: { display: false }
       },
       scales: {
-        x: { beginAtZero: true, ticks: { precision: 0 } }
+        x: { beginAtZero: true, grace: '15%', ticks: { precision: 0 } }
       }
     }
   });
@@ -4956,7 +5014,7 @@ function renderUaCharts() {
         legend: { display: false }
       },
       scales: {
-        x: { beginAtZero: true, ticks: { precision: 0 } }
+        x: { beginAtZero: true, grace: '15%', ticks: { precision: 0 } }
       }
     }
   });
@@ -4987,7 +5045,7 @@ function renderUaCharts() {
         legend: { display: false }
       },
       scales: {
-        x: { beginAtZero: true, ticks: { precision: 0 } }
+        x: { beginAtZero: true, grace: '15%', ticks: { precision: 0 } }
       }
     }
   });
@@ -5038,7 +5096,7 @@ function renderBotCharts() {
         legend: { display: false }
       },
       scales: {
-        x: { beginAtZero: true, ticks: { precision: 0 } }
+        x: { beginAtZero: true, grace: '15%', ticks: { precision: 0 } }
       }
     }
   });
@@ -5069,7 +5127,7 @@ function renderBotCharts() {
         legend: { display: false }
       },
       scales: {
-        x: { beginAtZero: true, ticks: { precision: 0 } }
+        x: { beginAtZero: true, grace: '15%', ticks: { precision: 0 } }
       }
     }
   });
@@ -5100,7 +5158,7 @@ function renderBotCharts() {
         legend: { display: false }
       },
       scales: {
-        x: { beginAtZero: true, ticks: { precision: 0 } }
+        x: { beginAtZero: true, grace: '15%', ticks: { precision: 0 } }
       }
     }
   });
@@ -5149,7 +5207,7 @@ function renderRefererChart() {
         legend: { display: false }
       },
       scales: {
-        x: { beginAtZero: true, ticks: { precision: 0 } },
+        x: { beginAtZero: true, grace: '15%', ticks: { precision: 0 } },
         y: {
           ticks: {
             callback: function(value) {
@@ -5238,6 +5296,9 @@ function renderBandwidthChart() {
       maintainAspectRatio: false,
       plugins: {
         legend: { display: false },
+        dataLabels: {
+          formatter: (value) => formatBytes(value)
+        },
         tooltip: {
           callbacks: {
             label: (context) => formatBytes(context.parsed.x)
@@ -5247,6 +5308,7 @@ function renderBandwidthChart() {
       scales: {
         x: {
           beginAtZero: true,
+          grace: '18%',
           ticks: { callback: (value) => formatBytes(value, 0) }
         },
         y: {
@@ -5460,6 +5522,9 @@ function renderSlowPathsChart(extended) {
       maintainAspectRatio: false,
       plugins: {
         legend: { display: false },
+        dataLabels: {
+          formatter: (value) => formatSeconds(value)
+        },
         tooltip: {
           callbacks: {
             label: (context) => {
@@ -5472,6 +5537,7 @@ function renderSlowPathsChart(extended) {
       scales: {
         x: {
           beginAtZero: true,
+          grace: '18%',
           ticks: { callback: (value) => formatSeconds(value) }
         },
         y: {
@@ -5654,7 +5720,7 @@ function renderSecurity() {
           legend: { display: false }
         },
         scales: {
-          x: { beginAtZero: true, ticks: { precision: 0 } },
+          x: { beginAtZero: true, grace: '15%', ticks: { precision: 0 } },
           y: {
             ticks: {
               callback: function(value) {
