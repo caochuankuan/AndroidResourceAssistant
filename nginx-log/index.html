@@ -546,14 +546,24 @@
 
       <!-- Search & Filters Toolbar -->
       <section class="glass-panel p-5 rounded-2xl flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div class="flex-1 max-w-lg relative">
-          <!-- SVG Search Icon -->
-          <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500">
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-            </svg>
+        <div class="flex-1 max-w-lg flex items-center gap-2">
+          <select id="search-field-select" class="glass-input px-3 py-2.5 rounded-xl text-xs text-slate-300">
+            <option value="all" data-i18n="searchFieldAll">All Fields</option>
+            <option value="ip" data-i18n="searchFieldIp">Client IP</option>
+            <option value="path" data-i18n="searchFieldPath">Request Path</option>
+            <option value="referer" data-i18n="searchFieldReferer">Referer</option>
+            <option value="status" data-i18n="searchFieldStatus">Status</option>
+            <option value="ua" data-i18n="searchFieldUa">User-Agent</option>
+          </select>
+          <div class="flex-1 relative">
+            <!-- SVG Search Icon -->
+            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+              </svg>
+            </div>
+            <input type="text" id="search-input" class="w-full pl-10 pr-4 py-2.5 rounded-xl glass-input text-sm text-slate-200" data-i18n="searchPlaceholder" placeholder="Search by IP, path, status, agent, referer...">
           </div>
-          <input type="text" id="search-input" class="w-full pl-10 pr-4 py-2.5 rounded-xl glass-input text-sm text-slate-200" data-i18n="searchPlaceholder" placeholder="Search by IP, path, status, agent, referer...">
         </div>
         
         <div class="flex flex-wrap items-center gap-3">
@@ -635,20 +645,21 @@
           <table class="w-full min-w-[1100px] text-left text-sm border-collapse">
             <thead>
               <tr class="bg-slate-950/80 text-xs font-bold uppercase tracking-wider text-slate-400 border-b border-slate-900">
-                <th class="px-6 py-4 w-52" data-i18n="colIp">Client IP</th>
-                <th class="px-6 py-4 w-44" data-i18n="colAccessDetails">Access Details</th>
-                <th class="px-6 py-4 w-52" data-i18n="colDate">Timestamp</th>
-                <th class="px-6 py-4 w-24" data-i18n="colMethod">Method</th>
+                <th class="px-6 py-4 w-44 whitespace-nowrap" data-i18n="colIp">Client IP</th>
+                <th class="px-6 py-4 w-44 whitespace-nowrap" data-i18n="colAccessDetails">Access Details</th>
+                <th class="px-6 py-4 w-48 whitespace-nowrap" data-i18n="colDate">Timestamp</th>
+                <th class="px-6 py-4 w-24 whitespace-nowrap" data-i18n="colMethod">Method</th>
                 <th class="px-6 py-4" data-i18n="colPath">Request Path</th>
-                <th class="px-6 py-4 w-24" data-i18n="colStatus">Status</th>
-                <th class="px-6 py-4 w-24" data-i18n="colSize">Size</th>
-                <th class="px-6 py-4 w-24" data-i18n="colAction">Action</th>
+                <th class="px-6 py-4 w-48 whitespace-nowrap" data-i18n="colReferer">Referer</th>
+                <th class="px-6 py-4 w-24 whitespace-nowrap" data-i18n="colStatus">Status</th>
+                <th class="px-6 py-4 w-24 whitespace-nowrap" data-i18n="colSize">Size</th>
+                <th class="px-6 py-4 w-24 whitespace-nowrap" data-i18n="colAction">Action</th>
               </tr>
             </thead>
             <tbody id="log-table-body" class="divide-y divide-slate-900/60">
               <!-- Log lines will be injected here dynamically -->
               <tr>
-                <td colspan="8" class="px-6 py-12 text-center text-slate-500 font-medium" data-i18n="noData">
+                <td colspan="9" class="px-6 py-12 text-center text-slate-500 font-medium" data-i18n="noData">
                   No log data loaded yet. Please drag & drop or upload a log file above.
                 </td>
               </tr>
@@ -1879,6 +1890,12 @@ const TRANSLATIONS = {
     
     // Filters & Search
     searchPlaceholder: 'Search by IP, path, status, agent, referer...',
+    searchFieldAll: 'All Fields',
+    searchFieldIp: 'Client IP',
+    searchFieldPath: 'Request Path',
+    searchFieldReferer: 'Referer',
+    searchFieldStatus: 'Status',
+    searchFieldUa: 'User-Agent',
     filterStatus: 'Status Code Filter',
     filterStatusAll: 'All Statuses',
     filterMethod: 'HTTP Method Filter',
@@ -1904,6 +1921,7 @@ const TRANSLATIONS = {
     colDate: 'Timestamp',
     colMethod: 'Method',
     colPath: 'Request Path',
+    colReferer: 'Referer',
     colStatus: 'Status',
     colSize: 'Size',
     colAction: 'Action',
@@ -2112,6 +2130,12 @@ const TRANSLATIONS = {
     
     // Filters & Search
     searchPlaceholder: 'Suche nach IP, Pfad, Status, Agent, Referer...',
+    searchFieldAll: 'Alle Felder',
+    searchFieldIp: 'Client-IP',
+    searchFieldPath: 'Pfad',
+    searchFieldReferer: 'Referer',
+    searchFieldStatus: 'Status',
+    searchFieldUa: 'User-Agent',
     filterStatus: 'Statuscode-Filter',
     filterStatusAll: 'Alle Statuscodes',
     filterMethod: 'HTTP-Methoden-Filter',
@@ -2136,6 +2160,7 @@ const TRANSLATIONS = {
     colDate: 'Zeitstempel',
     colMethod: 'Methode',
     colPath: 'Pfad',
+    colReferer: 'Referer',
     colStatus: 'Status',
     colSize: 'Größe',
     colAction: 'Aktion',
@@ -2344,6 +2369,12 @@ const TRANSLATIONS = {
 
     // Filters & Search
     searchPlaceholder: 'Rechercher par IP, chemin, statut, agent, référent...',
+    searchFieldAll: 'Tous les champs',
+    searchFieldIp: 'IP client',
+    searchFieldPath: 'Chemin',
+    searchFieldReferer: 'Référent',
+    searchFieldStatus: 'Statut',
+    searchFieldUa: 'User-Agent',
     filterStatus: 'Filtre par code de statut',
     filterStatusAll: 'Tous les statuts',
     filterMethod: 'Filtre par méthode HTTP',
@@ -2368,6 +2399,7 @@ const TRANSLATIONS = {
     colDate: 'Horodatage',
     colMethod: 'Méthode',
     colPath: 'Chemin de la requête',
+    colReferer: 'Référent',
     colStatus: 'Statut',
     colSize: 'Taille',
     colAction: 'Action',
@@ -2576,6 +2608,12 @@ const TRANSLATIONS = {
 
     // Filters & Search
     searchPlaceholder: 'Buscar por IP, ruta, estado, agente, referente...',
+    searchFieldAll: 'Todos los campos',
+    searchFieldIp: 'IP del cliente',
+    searchFieldPath: 'Ruta',
+    searchFieldReferer: 'Referer',
+    searchFieldStatus: 'Estado',
+    searchFieldUa: 'User-Agent',
     filterStatus: 'Filtro de código de estado',
     filterStatusAll: 'Todos los estados',
     filterMethod: 'Filtro de método HTTP',
@@ -2600,6 +2638,7 @@ const TRANSLATIONS = {
     colDate: 'Marca de tiempo',
     colMethod: 'Método',
     colPath: 'Ruta de la solicitud',
+    colReferer: 'Referer',
     colStatus: 'Estado',
     colSize: 'Tamaño',
     colAction: 'Acción',
@@ -2808,6 +2847,12 @@ const TRANSLATIONS = {
 
     // Filters & Search
     searchPlaceholder: 'Cerca per IP, percorso, stato, agente, referer...',
+    searchFieldAll: 'Tutti i campi',
+    searchFieldIp: 'IP client',
+    searchFieldPath: 'Percorso',
+    searchFieldReferer: 'Referer',
+    searchFieldStatus: 'Stato',
+    searchFieldUa: 'User-Agent',
     filterStatus: 'Filtro codice di stato',
     filterStatusAll: 'Tutti gli stati',
     filterMethod: 'Filtro metodo HTTP',
@@ -2832,6 +2877,7 @@ const TRANSLATIONS = {
     colDate: 'Timestamp',
     colMethod: 'Metodo',
     colPath: 'Percorso richiesta',
+    colReferer: 'Referer',
     colStatus: 'Stato',
     colSize: 'Dimensione',
     colAction: 'Azione',
@@ -3040,6 +3086,12 @@ const TRANSLATIONS = {
     
     // Filters & Search
     searchPlaceholder: 'Пошук за IP, шляхом, статусом, агентом, реферером...',
+    searchFieldAll: 'Усі поля',
+    searchFieldIp: 'IP клієнта',
+    searchFieldPath: 'Шлях',
+    searchFieldReferer: 'Джерело',
+    searchFieldStatus: 'Статус',
+    searchFieldUa: 'User-Agent',
     filterStatus: 'Фільтр HTTP-статусів',
     filterStatusAll: 'Всі статуси',
     filterMethod: 'Фільтр HTTP-методів',
@@ -3064,6 +3116,7 @@ const TRANSLATIONS = {
     colDate: 'Часова мітка',
     colMethod: 'Метод',
     colPath: 'Шлях запиту',
+    colReferer: 'Джерело',
     colStatus: 'Статус',
     colSize: 'Розмір',
     colAction: 'Дія',
@@ -3266,6 +3319,12 @@ const TRANSLATIONS = {
     chartBotTypes: '机器人用途分类',
     chartBots: '常见机器人排行',
     searchPlaceholder: '搜索 IP、路径、状态码、User-Agent、来源页……',
+    searchFieldAll: '全部字段',
+    searchFieldIp: '客户端 IP',
+    searchFieldPath: '请求路径',
+    searchFieldReferer: '请求来源',
+    searchFieldStatus: '状态码',
+    searchFieldUa: 'User-Agent',
     filterStatus: '按状态码筛选',
     filterStatusAll: '所有状态码',
     filterMethod: '按 HTTP 方法筛选',
@@ -3289,6 +3348,7 @@ const TRANSLATIONS = {
     colDate: '时间戳',
     colMethod: '方法',
     colPath: '请求路径',
+    colReferer: '请求来源',
     colStatus: '状态码',
     colSize: '大小',
     colAction: '操作',
@@ -3608,6 +3668,7 @@ const statData = document.getElementById('stat-data');
 // Table & Filters DOM Elements
 const logTableBody = document.getElementById('log-table-body');
 const searchInput = document.getElementById('search-input');
+const searchFieldSelect = document.getElementById('search-field-select');
 const filterTrafficSelect = document.getElementById('filter-traffic-select');
 const filterBotContainer = document.getElementById('filter-bot-container');
 const filterBotSelect = document.getElementById('filter-bot-select');
@@ -3974,6 +4035,11 @@ function setupEventListeners() {
     currentPage = 1;
     applyFilters();
   });
+
+  searchFieldSelect.addEventListener('change', () => {
+    currentPage = 1;
+    applyFilters();
+  });
   
   filterTrafficSelect.addEventListener('change', () => {
     currentPage = 1;
@@ -4007,6 +4073,7 @@ function setupEventListeners() {
 
   btnResetFilters.addEventListener('click', () => {
     searchInput.value = '';
+    searchFieldSelect.value = 'all';
     filterTrafficSelect.value = 'all';
     filterBotSelect.value = 'all';
     filterStatusSelect.value = 'all';
@@ -4440,7 +4507,15 @@ function populateDayFilter() {
 
 // Apply Filters to active entries
 function applyFilters() {
-  const searchQuery = searchInput.value.toLowerCase().trim();
+  const rawQuery = searchInput.value.toLowerCase().trim();
+  let searchField = searchFieldSelect ? searchFieldSelect.value : 'all';
+  let searchQuery = rawQuery;
+  const prefixMatch = rawQuery.match(/^(ip|path|referer|ref|status|ua|agent):(.*)$/);
+  if (prefixMatch) {
+    const prefix = prefixMatch[1];
+    searchField = (prefix === 'ref') ? 'referer' : (prefix === 'agent' ? 'ua' : prefix);
+    searchQuery = prefixMatch[2].trim();
+  }
   const trafficFilter = filterTrafficSelect.value;
   const statusFilter = filterStatusSelect.value;
   const methodFilter = filterMethodSelect.value;
@@ -4458,13 +4533,25 @@ function applyFilters() {
     // Search query match: IP, Request String, Status Code, User Agent, Referer
     let matchesSearch = true;
     if (searchQuery) {
-      matchesSearch = (
-        entry.ip.toLowerCase().includes(searchQuery) ||
-        entry.request.toLowerCase().includes(searchQuery) ||
-        entry.status.toString().includes(searchQuery) ||
-        entry.userAgent.toLowerCase().includes(searchQuery) ||
-        entry.referer.toLowerCase().includes(searchQuery)
-      );
+      if (searchField === 'ip') {
+        matchesSearch = entry.ip.toLowerCase().includes(searchQuery);
+      } else if (searchField === 'path') {
+        matchesSearch = (entry.path || entry.request).toLowerCase().includes(searchQuery);
+      } else if (searchField === 'referer') {
+        matchesSearch = entry.referer.toLowerCase().includes(searchQuery);
+      } else if (searchField === 'status') {
+        matchesSearch = entry.status.toString().includes(searchQuery);
+      } else if (searchField === 'ua') {
+        matchesSearch = entry.userAgent.toLowerCase().includes(searchQuery);
+      } else {
+        matchesSearch = (
+          entry.ip.toLowerCase().includes(searchQuery) ||
+          entry.request.toLowerCase().includes(searchQuery) ||
+          entry.status.toString().includes(searchQuery) ||
+          entry.userAgent.toLowerCase().includes(searchQuery) ||
+          entry.referer.toLowerCase().includes(searchQuery)
+        );
+      }
     }
 
     // Traffic type filter match
@@ -4596,7 +4683,7 @@ function renderTable() {
   if (total === 0) {
     logTableBody.innerHTML = `
       <tr>
-        <td colspan="8" class="px-6 py-12 text-center text-slate-500 font-medium" data-i18n="noMatchingData">
+        <td colspan="9" class="px-6 py-12 text-center text-slate-500 font-medium" data-i18n="noMatchingData">
           ${t('noMatchingData')}
         </td>
       </tr>
@@ -4624,15 +4711,15 @@ function renderTable() {
     let accessDetailHtml = '';
     if (entry.userAgentParsed.isBot) {
       accessDetailHtml = `
-        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-extrabold uppercase bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-extrabold uppercase whitespace-nowrap bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
           🤖 ${entry.userAgentParsed.botName}
         </span>
       `;
     } else if (entry.userAgentParsed.trafficClass === 'unknown') {
-      accessDetailHtml = `<span class="text-xs text-slate-400">? ${t('statUnknown')}</span>`;
+      accessDetailHtml = `<span class="text-xs text-slate-400 whitespace-nowrap">? ${t('statUnknown')}</span>`;
     } else {
       accessDetailHtml = `
-        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-extrabold uppercase bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-extrabold uppercase whitespace-nowrap bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
           👤 ${entry.ipCountry}
         </span>
       `;
@@ -4640,19 +4727,20 @@ function renderTable() {
 
     html += `
       <tr class="hover:bg-slate-900/35 transition-colors border-b border-slate-900/60 cursor-pointer" data-id="${entry.timestamp}-${entry.ip}-${entry.size}">
-        <td class="px-6 py-3.5 font-mono text-xs text-slate-300 font-medium">${entry.ip}</td>
+        <td class="px-6 py-3.5 font-mono text-xs text-slate-300 font-medium whitespace-nowrap">${entry.ip}</td>
         <td class="px-6 py-3.5">${accessDetailHtml}</td>
-        <td class="px-6 py-3.5 text-xs text-slate-400">${entry.timestamp}</td>
+        <td class="px-6 py-3.5 text-xs text-slate-400 whitespace-nowrap">${entry.timestamp}</td>
         <td class="px-6 py-3.5">
-          <span class="px-2 py-0.5 text-[10px] font-black rounded uppercase bg-slate-800 text-slate-300 tracking-wider border border-slate-700/50">${entry.method}</span>
+          <span class="px-2 py-0.5 text-[10px] font-black rounded uppercase whitespace-nowrap bg-slate-800 text-slate-300 tracking-wider border border-slate-700/50">${entry.method}</span>
         </td>
         <td class="px-6 py-3.5 font-mono text-xs text-slate-300 truncate max-w-xs md:max-w-md" title="${entry.path}">${entry.path}</td>
+        <td class="px-6 py-3.5 font-mono text-xs ${entry.referer && entry.referer !== '-' ? 'text-slate-300' : 'text-slate-500'} truncate max-w-xs" title="${escapeHtml(entry.referer || '-')}">${escapeHtml(entry.referer || '-')}</td>
         <td class="px-6 py-3.5">
-          <span class="px-2 py-0.5 text-xs font-black rounded-lg ${statusClass}">${entry.status}</span>
+          <span class="px-2 py-0.5 text-xs font-black rounded-lg whitespace-nowrap ${statusClass}">${entry.status}</span>
         </td>
-        <td class="px-6 py-3.5 text-xs text-slate-300 font-mono">${formatBytes(entry.size)}</td>
-        <td class="px-6 py-3.5">
-          <button class="btn-inspect text-xs font-bold text-brand-400 hover:text-brand-300 transition-colors uppercase tracking-wider" data-i18n="actionView">${t('actionView')}</button>
+        <td class="px-6 py-3.5 text-xs text-slate-300 font-mono whitespace-nowrap">${formatBytes(entry.size)}</td>
+        <td class="px-6 py-3.5 whitespace-nowrap">
+          <button class="btn-inspect text-xs font-bold text-brand-400 hover:text-brand-300 transition-colors uppercase tracking-wider whitespace-nowrap" data-i18n="actionView">${t('actionView')}</button>
         </td>
       </tr>
     `;
