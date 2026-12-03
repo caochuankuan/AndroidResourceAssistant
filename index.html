@@ -9,7 +9,7 @@
     <title>Yujian 遇见 · 工具与资源工作台</title>
     <script>
         (() => {
-            const themes = ['cyber', 'matrix', 'synth', 'amber', 'ocean', 'sakura', 'crimson', 'graphite', 'daylight', 'ice', 'aqua-2027', 'cloud-2026', 'mocha-2025', 'peach-2024', 'magenta-2023'];
+            const themes = ['cyber', 'matrix', 'synth', 'amber', 'ocean', 'sakura', 'crimson', 'graphite', 'daylight', 'ice', 'aqua-2027', 'cloud-2026', 'mocha-2025', 'peach-2024', 'magenta-2023', 'eink-paper', 'brutal-bauhaus', 'win95-retro', 'macos-dock', 'blueprint-cad', 'clay-soft', 'newspaper-times', 'arcade-pixel', 'zen-washi', 'aurora-bento'];
             try {
                 const savedTheme = localStorage.getItem('android-resource-assistant-theme');
                 if (themes.includes(savedTheme)) {
@@ -371,6 +371,246 @@
             --shadow: rgba(0, 0, 0, 0.68);
             --ambient-a: rgba(187, 38, 73, 0.28);
             --ambient-b: rgba(255, 77, 126, 0.12);
+        }
+
+        html[data-theme="eink-paper"] {
+            color-scheme: light;
+            --font-body: "Songti SC", "STSong", "Noto Serif SC", Georgia, "Times New Roman", serif;
+            --bg: #eae6dc;
+            --surface: #f4f1ea;
+            --surface-strong: #f7f4ee;
+            --surface-hover: #141414;
+            --surface-rgb: 244, 241, 234;
+            --border: #2a2a2a;
+            --border-strong: #111111;
+            --text: #161616;
+            --text-secondary: #3f3f3f;
+            --text-muted: #686868;
+            --accent: #111111;
+            --accent-rgb: 17, 17, 17;
+            --accent-2: #111111;
+            --accent-2-rgb: 17, 17, 17;
+            --grid-line: transparent;
+            --scanline: transparent;
+            --shadow: transparent;
+            --ambient-a: transparent;
+            --ambient-b: transparent;
+        }
+
+        html[data-theme="brutal-bauhaus"] {
+            color-scheme: light;
+            --font-body: "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+            --bg: #f4efe6;
+            --surface: #ffffff;
+            --surface-strong: #ffffff;
+            --surface-hover: #ffdd00;
+            --surface-rgb: 255, 255, 255;
+            --border: #111111;
+            --border-strong: #111111;
+            --text: #111111;
+            --text-secondary: #2e2e2e;
+            --text-muted: #555555;
+            --accent: #e1251b;
+            --accent-rgb: 225, 37, 27;
+            --accent-2: #0057b8;
+            --accent-2-rgb: 0, 87, 184;
+            --grid-line: transparent;
+            --scanline: transparent;
+            --shadow: rgba(17, 17, 17, 1);
+            --ambient-a: transparent;
+            --ambient-b: transparent;
+        }
+
+        html[data-theme="win95-retro"] {
+            color-scheme: light;
+            --font-body: "Tahoma", "MS Sans Serif", "Microsoft YaHei", "PingFang SC", sans-serif;
+            --bg: #008080;
+            --surface: #c0c0c0;
+            --surface-strong: #c0c0c0;
+            --surface-hover: #d4d0c8;
+            --surface-rgb: 192, 192, 192;
+            --border: #808080;
+            --border-strong: #000000;
+            --text: #000000;
+            --text-secondary: #222222;
+            --text-muted: #4a4a4a;
+            --accent: #000080;
+            --accent-rgb: 0, 0, 128;
+            --accent-2: #008000;
+            --accent-2-rgb: 0, 128, 0;
+            --grid-line: transparent;
+            --scanline: transparent;
+            --shadow: rgba(0, 0, 0, 0.45);
+            --ambient-a: transparent;
+            --ambient-b: transparent;
+        }
+
+        html[data-theme="macos-dock"] {
+            color-scheme: light;
+            --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+            --bg: #dde5f0;
+            --surface: rgba(255, 255, 255, 0.62);
+            --surface-strong: rgba(255, 255, 255, 0.9);
+            --surface-hover: rgba(255, 255, 255, 0.86);
+            --surface-rgb: 255, 255, 255;
+            --border: rgba(255, 255, 255, 0.72);
+            --border-strong: rgba(0, 122, 255, 0.45);
+            --text: #1d1d1f;
+            --text-secondary: #4c515c;
+            --text-muted: #7b808c;
+            --accent: #007aff;
+            --accent-rgb: 0, 122, 255;
+            --accent-2: #34c759;
+            --accent-2-rgb: 52, 199, 89;
+            --grid-line: transparent;
+            --scanline: transparent;
+            --shadow: rgba(18, 35, 64, 0.14);
+            --ambient-a: rgba(125, 196, 255, 0.36);
+            --ambient-b: rgba(196, 165, 255, 0.28);
+        }
+
+        html[data-theme="blueprint-cad"] {
+            color-scheme: dark;
+            --font-body: "JetBrains Mono", "SFMono-Regular", "Consolas", "PingFang SC", monospace;
+            --bg: #082340;
+            --surface: rgba(11, 45, 82, 0.88);
+            --surface-strong: #0a2d54;
+            --surface-hover: rgba(17, 63, 112, 0.96);
+            --surface-rgb: 11, 45, 82;
+            --border: rgba(164, 212, 255, 0.32);
+            --border-strong: #ffffff;
+            --text: #eef7ff;
+            --text-secondary: #a4d0f5;
+            --text-muted: #6ca3d6;
+            --accent: #ffffff;
+            --accent-rgb: 255, 255, 255;
+            --accent-2: #7dd3fc;
+            --accent-2-rgb: 125, 211, 252;
+            --grid-line: rgba(164, 212, 255, 0.16);
+            --scanline: transparent;
+            --shadow: rgba(2, 12, 24, 0.55);
+            --ambient-a: transparent;
+            --ambient-b: transparent;
+        }
+
+        html[data-theme="clay-soft"] {
+            color-scheme: light;
+            --font-body: "PingFang SC", "Nunito", "Hiragino Maru Gothic ProN", "Microsoft YaHei", sans-serif;
+            --bg: #ece7f8;
+            --surface: #f7f4ff;
+            --surface-strong: #ffffff;
+            --surface-hover: #ffffff;
+            --surface-rgb: 247, 244, 255;
+            --border: rgba(139, 92, 246, 0.18);
+            --border-strong: rgba(124, 58, 237, 0.45);
+            --text: #2a2141;
+            --text-secondary: #5d517c;
+            --text-muted: #8a7fa8;
+            --accent: #7c3aed;
+            --accent-rgb: 124, 58, 237;
+            --accent-2: #f472b6;
+            --accent-2-rgb: 244, 114, 182;
+            --grid-line: transparent;
+            --scanline: transparent;
+            --shadow: rgba(94, 71, 163, 0.18);
+            --ambient-a: rgba(196, 181, 253, 0.45);
+            --ambient-b: rgba(251, 207, 232, 0.4);
+        }
+
+        html[data-theme="newspaper-times"] {
+            color-scheme: light;
+            --font-body: "Georgia", "Songti SC", "STSong", "Noto Serif SC", serif;
+            --bg: #e9e2d0;
+            --surface: #f3ede0;
+            --surface-strong: #f8f4ea;
+            --surface-hover: #fbf8f1;
+            --surface-rgb: 243, 237, 224;
+            --border: #b8ae99;
+            --border-strong: #1c1915;
+            --text: #1c1915;
+            --text-secondary: #4a4338;
+            --text-muted: #766d5e;
+            --accent: #8b1e1e;
+            --accent-rgb: 139, 30, 30;
+            --accent-2: #1c1915;
+            --accent-2-rgb: 28, 25, 21;
+            --grid-line: transparent;
+            --scanline: transparent;
+            --shadow: rgba(28, 25, 21, 0.08);
+            --ambient-a: transparent;
+            --ambient-b: transparent;
+        }
+
+        html[data-theme="arcade-pixel"] {
+            color-scheme: dark;
+            --font-body: "JetBrains Mono", "Courier New", "PingFang SC", monospace;
+            --bg: #120f24;
+            --surface: #1d1838;
+            --surface-strong: #1d1838;
+            --surface-hover: #29224d;
+            --surface-rgb: 29, 24, 56;
+            --border: #4d4285;
+            --border-strong: #ffe600;
+            --text: #ffffff;
+            --text-secondary: #b9b2e3;
+            --text-muted: #7c74ad;
+            --accent: #ffe600;
+            --accent-rgb: 255, 230, 0;
+            --accent-2: #00f5d4;
+            --accent-2-rgb: 0, 245, 212;
+            --grid-line: rgba(255, 230, 0, 0.06);
+            --scanline: rgba(0, 0, 0, 0.22);
+            --shadow: rgba(0, 0, 0, 0.85);
+            --ambient-a: rgba(255, 0, 128, 0.16);
+            --ambient-b: rgba(0, 245, 212, 0.14);
+        }
+
+        html[data-theme="zen-washi"] {
+            color-scheme: light;
+            --font-body: "Hiragino Sans GB", "PingFang SC", "Noto Serif SC", "Microsoft YaHei", sans-serif;
+            --bg: #f6f4ee;
+            --surface: #fbfaf6;
+            --surface-strong: #ffffff;
+            --surface-hover: #ffffff;
+            --surface-rgb: 251, 250, 246;
+            --border: #dcd8cc;
+            --border-strong: #4a6b53;
+            --text: #272b26;
+            --text-secondary: #5c635a;
+            --text-muted: #8f968d;
+            --accent: #4a6b53;
+            --accent-rgb: 74, 107, 83;
+            --accent-2: #c94a38;
+            --accent-2-rgb: 201, 74, 56;
+            --grid-line: transparent;
+            --scanline: transparent;
+            --shadow: rgba(39, 43, 38, 0.06);
+            --ambient-a: transparent;
+            --ambient-b: transparent;
+        }
+
+        html[data-theme="aurora-bento"] {
+            color-scheme: dark;
+            --font-body: "PingFang SC", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+            --bg: #070b14;
+            --surface: rgba(16, 24, 39, 0.78);
+            --surface-strong: #0f172a;
+            --surface-hover: rgba(26, 39, 64, 0.9);
+            --surface-rgb: 16, 24, 39;
+            --border: rgba(148, 163, 184, 0.18);
+            --border-strong: rgba(52, 211, 153, 0.55);
+            --text: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --accent: #34d399;
+            --accent-rgb: 52, 211, 153;
+            --accent-2: #818cf8;
+            --accent-2-rgb: 129, 140, 248;
+            --grid-line: transparent;
+            --scanline: transparent;
+            --shadow: rgba(0, 0, 0, 0.52);
+            --ambient-a: rgba(52, 211, 153, 0.24);
+            --ambient-b: rgba(129, 140, 248, 0.22);
         }
 
         * {
@@ -1037,7 +1277,14 @@
 
         html[data-theme="aqua-2027"] .card-icon svg,
         html[data-theme="cloud-2026"] .card-icon svg,
-        html[data-theme="peach-2024"] .card-icon svg {
+        html[data-theme="peach-2024"] .card-icon svg,
+        html[data-theme="eink-paper"] .card-icon svg,
+        html[data-theme="brutal-bauhaus"] .card-icon svg,
+        html[data-theme="win95-retro"] .card-icon svg,
+        html[data-theme="macos-dock"] .card-icon svg,
+        html[data-theme="clay-soft"] .card-icon svg,
+        html[data-theme="newspaper-times"] .card-icon svg,
+        html[data-theme="zen-washi"] .card-icon svg {
             filter: brightness(0.66) saturate(1.25);
         }
 
@@ -1895,6 +2142,846 @@
             }
         }
 
+        /* =========================================================
+           1. 墨水屏阅读器 · E-Ink Paper — 单栏纯黑白反色极简清单
+           ========================================================= */
+        html[data-theme="eink-paper"] body {
+            background: #eae6dc;
+        }
+        html[data-theme="eink-paper"] *,
+        html[data-theme="eink-paper"] *::before,
+        html[data-theme="eink-paper"] *::after {
+            transition: none !important;
+            animation: none !important;
+        }
+        html[data-theme="eink-paper"] .page-grid,
+        html[data-theme="eink-paper"] .ambient,
+        html[data-theme="eink-paper"] .scanlines,
+        html[data-theme="eink-paper"] .topbar::before,
+        html[data-theme="eink-paper"] .topbar::after,
+        html[data-theme="eink-paper"] .card::before {
+            display: none;
+        }
+        html[data-theme="eink-paper"] .topbar {
+            position: static;
+            width: min(860px, calc(100% - 36px));
+            background: #f4f1ea;
+            border: 2px solid #161616;
+            box-shadow: none;
+            backdrop-filter: none;
+        }
+        html[data-theme="eink-paper"] .brand-mark {
+            background: #161616;
+            color: #f4f1ea;
+            border-color: #161616;
+            box-shadow: none;
+        }
+        html[data-theme="eink-paper"] .toolbar,
+        html[data-theme="eink-paper"] .container {
+            width: min(860px, calc(100% - 36px));
+        }
+        html[data-theme="eink-paper"] .command-center {
+            background: #f4f1ea;
+            border: 2px solid #161616;
+            box-shadow: none;
+        }
+        html[data-theme="eink-paper"] .command-head {
+            background: #161616;
+            color: #f4f1ea;
+        }
+        html[data-theme="eink-paper"] .command-head strong {
+            color: #ffffff;
+        }
+        html[data-theme="eink-paper"] .filter-tab.active {
+            background: #161616;
+            color: #f4f1ea;
+            border-color: #161616;
+        }
+        html[data-theme="eink-paper"] .grid {
+            grid-template-columns: 1fr;
+            gap: 0;
+            border: 2px solid #161616;
+            background: #f4f1ea;
+        }
+        html[data-theme="eink-paper"] .card {
+            min-height: 0;
+            padding: 15px 18px;
+            display: grid;
+            grid-template-columns: 36px 1fr auto;
+            grid-template-rows: auto auto;
+            column-gap: 14px;
+            row-gap: 3px;
+            border: 0;
+            border-bottom: 1px solid #2a2a2a;
+            box-shadow: none;
+            backdrop-filter: none;
+        }
+        html[data-theme="eink-paper"] .card:last-child {
+            border-bottom: 0;
+        }
+        html[data-theme="eink-paper"] .card::after {
+            content: "P." counter(tool-card, decimal-leading-zero);
+            position: static;
+            grid-column: 3;
+            grid-row: 1;
+            align-self: center;
+        }
+        html[data-theme="eink-paper"] .card-icon {
+            grid-column: 1;
+            grid-row: 1 / 3;
+            width: 36px;
+            height: 36px;
+            margin: 0;
+            background: #eae6dc;
+            border: 1px solid #161616;
+        }
+        html[data-theme="eink-paper"] .card-icon svg {
+            filter: grayscale(1) contrast(2) brightness(0.35);
+        }
+        html[data-theme="eink-paper"] .card-title {
+            grid-column: 2;
+            grid-row: 1;
+            padding-right: 0;
+            font-size: 0.98rem;
+        }
+        html[data-theme="eink-paper"] .card-desc {
+            grid-column: 2;
+            grid-row: 2;
+            font-size: 0.78rem;
+            line-height: 1.5;
+        }
+        html[data-theme="eink-paper"] .card-footer {
+            grid-column: 3;
+            grid-row: 2;
+            margin: 0;
+            padding: 0;
+            border-top: 0;
+            align-self: end;
+        }
+        html[data-theme="eink-paper"] .card:hover {
+            transform: none;
+            background: #161616;
+            color: #f4f1ea;
+            box-shadow: none;
+        }
+        html[data-theme="eink-paper"] .card:hover .card-title,
+        html[data-theme="eink-paper"] .card:hover .card-desc,
+        html[data-theme="eink-paper"] .card:hover .card-footer,
+        html[data-theme="eink-paper"] .card:hover::after {
+            color: #f4f1ea;
+        }
+        html[data-theme="eink-paper"] .card:hover .card-icon {
+            background: #f4f1ea;
+        }
+
+        /* =========================================================
+           2. 包豪斯三原色 · Bauhaus — 粗黑几何框与红黄蓝硬朗色块
+           ========================================================= */
+        html[data-theme="brutal-bauhaus"] body {
+            background: #f4efe6;
+        }
+        html[data-theme="brutal-bauhaus"] .page-grid,
+        html[data-theme="brutal-bauhaus"] .ambient,
+        html[data-theme="brutal-bauhaus"] .scanlines,
+        html[data-theme="brutal-bauhaus"] .topbar::before,
+        html[data-theme="brutal-bauhaus"] .topbar::after,
+        html[data-theme="brutal-bauhaus"] .card::before {
+            display: none;
+        }
+        html[data-theme="brutal-bauhaus"] .topbar {
+            background: #ffffff;
+            border: 3px solid #111111;
+            box-shadow: 7px 7px 0 #111111;
+        }
+        html[data-theme="brutal-bauhaus"] .brand-mark {
+            background: #e1251b;
+            color: #ffffff;
+            border: 3px solid #111111;
+            box-shadow: none;
+        }
+        html[data-theme="brutal-bauhaus"] .theme-toggle {
+            background: #ffdd00;
+            color: #111111;
+            border: 2px solid #111111;
+            font-weight: 700;
+        }
+        html[data-theme="brutal-bauhaus"] .theme-menu {
+            border: 3px solid #111111;
+            box-shadow: 8px 8px 0 #0057b8;
+        }
+        html[data-theme="brutal-bauhaus"] .command-center {
+            background: #ffffff;
+            border: 3px solid #111111;
+            box-shadow: 8px 8px 0 #0057b8;
+        }
+        html[data-theme="brutal-bauhaus"] .command-head {
+            background: #0057b8;
+            color: #ffffff;
+            border-bottom: 3px solid #111111;
+        }
+        html[data-theme="brutal-bauhaus"] .command-head strong {
+            color: #ffdd00;
+        }
+        html[data-theme="brutal-bauhaus"] .search-box {
+            border: 2px solid #111111;
+            background: #f4efe6;
+        }
+        html[data-theme="brutal-bauhaus"] .filter-tabs {
+            border-top: 3px solid #111111;
+        }
+        html[data-theme="brutal-bauhaus"] .filter-tab {
+            border: 2px solid transparent;
+            font-weight: 700;
+        }
+        html[data-theme="brutal-bauhaus"] .filter-tab.active {
+            background: #e1251b;
+            color: #ffffff;
+            border-color: #111111;
+        }
+        html[data-theme="brutal-bauhaus"] .grid {
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 20px;
+        }
+        html[data-theme="brutal-bauhaus"] .card {
+            border: 3px solid #111111;
+            background: #ffffff;
+            box-shadow: 6px 6px 0 #111111;
+        }
+        html[data-theme="brutal-bauhaus"] .card:nth-child(3n+1) {
+            border-top: 10px solid #e1251b;
+        }
+        html[data-theme="brutal-bauhaus"] .card:nth-child(3n+2) {
+            border-top: 10px solid #0057b8;
+        }
+        html[data-theme="brutal-bauhaus"] .card:nth-child(3n) {
+            border-top: 10px solid #ffdd00;
+        }
+        html[data-theme="brutal-bauhaus"] .card:hover {
+            background: #ffdd00;
+            transform: translate(-3px, -3px);
+            box-shadow: 10px 10px 0 #111111;
+        }
+        html[data-theme="brutal-bauhaus"] .card-icon {
+            border: 2px solid #111111;
+            background: #f4efe6;
+        }
+
+        /* =========================================================
+           3. Win95 复古桌面 · Classic 95 — 经典 3D 凹凸斜面窗口
+           ========================================================= */
+        html[data-theme="win95-retro"] body {
+            background: #008080;
+        }
+        html[data-theme="win95-retro"] .page-grid,
+        html[data-theme="win95-retro"] .ambient,
+        html[data-theme="win95-retro"] .scanlines,
+        html[data-theme="win95-retro"] .topbar::before,
+        html[data-theme="win95-retro"] .topbar::after,
+        html[data-theme="win95-retro"] .card::before {
+            display: none;
+        }
+        html[data-theme="win95-retro"] .topbar {
+            background: #c0c0c0;
+            border: 2px solid;
+            border-color: #ffffff #404040 #404040 #ffffff;
+            box-shadow: inset 1px 1px 0 #dfdfdf, inset -1px -1px 0 #808080, 4px 4px 0 rgba(0, 0, 0, 0.35);
+            backdrop-filter: none;
+        }
+        html[data-theme="win95-retro"] .brand-mark {
+            background: #000080;
+            color: #ffffff;
+            border: 2px solid;
+            border-color: #dfdfdf #404040 #404040 #dfdfdf;
+            box-shadow: none;
+        }
+        html[data-theme="win95-retro"] .theme-toggle {
+            background: #c0c0c0;
+            border: 2px solid;
+            border-color: #ffffff #404040 #404040 #ffffff;
+            color: #000000;
+        }
+        html[data-theme="win95-retro"] .theme-menu {
+            background: #c0c0c0;
+            border: 2px solid;
+            border-color: #ffffff #404040 #404040 #ffffff;
+            box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.45);
+        }
+        html[data-theme="win95-retro"] .command-center {
+            background: #c0c0c0;
+            border: 2px solid;
+            border-color: #ffffff #404040 #404040 #ffffff;
+            box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.38);
+        }
+        html[data-theme="win95-retro"] .command-head {
+            background: linear-gradient(90deg, #000080, #1084d0);
+            color: #ffffff;
+            border-bottom: 2px solid #808080;
+        }
+        html[data-theme="win95-retro"] .command-head strong {
+            color: #ffffff;
+        }
+        html[data-theme="win95-retro"] .search-box {
+            background: #ffffff;
+            border: 2px solid;
+            border-color: #404040 #ffffff #ffffff #404040;
+        }
+        html[data-theme="win95-retro"] .filter-tab {
+            background: #c0c0c0;
+            border: 2px solid;
+            border-color: #ffffff #404040 #404040 #ffffff;
+            color: #000000;
+        }
+        html[data-theme="win95-retro"] .filter-tab.active {
+            background: #dfdfdf;
+            border-color: #404040 #ffffff #ffffff #404040;
+            font-weight: 700;
+        }
+        html[data-theme="win95-retro"] .card {
+            background: #c0c0c0;
+            border: 2px solid;
+            border-color: #ffffff #404040 #404040 #ffffff;
+            box-shadow: inset 1px 1px 0 #dfdfdf, inset -1px -1px 0 #808080, 4px 4px 0 rgba(0, 0, 0, 0.32);
+            backdrop-filter: none;
+        }
+        html[data-theme="win95-retro"] .card::after {
+            content: "[_][□][×]";
+            color: #404040;
+            font-size: 0.6rem;
+        }
+        html[data-theme="win95-retro"] .card:hover {
+            transform: none;
+            background: #d4d0c8;
+            box-shadow: inset 1px 1px 0 #ffffff, inset -1px -1px 0 #404040, 6px 6px 0 rgba(0, 0, 0, 0.42);
+        }
+        html[data-theme="win95-retro"] .card-icon {
+            background: #ffffff;
+            border: 2px solid;
+            border-color: #404040 #ffffff #ffffff #404040;
+        }
+
+        /* =========================================================
+           4. macOS 灵动启动台 · Launchpad — 居中紧凑 5 列桌面方阵
+           ========================================================= */
+        html[data-theme="macos-dock"] body {
+            background:
+                radial-gradient(circle at 18% 15%, rgba(125, 196, 255, 0.42), transparent 45%),
+                radial-gradient(circle at 82% 80%, rgba(196, 165, 255, 0.36), transparent 45%),
+                #dde5f0;
+        }
+        html[data-theme="macos-dock"] .page-grid,
+        html[data-theme="macos-dock"] .scanlines,
+        html[data-theme="macos-dock"] .topbar::before,
+        html[data-theme="macos-dock"] .topbar::after,
+        html[data-theme="macos-dock"] .card::before {
+            display: none;
+        }
+        html[data-theme="macos-dock"] .topbar {
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+        }
+        html[data-theme="macos-dock"] .brand::before {
+            content: "";
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #ff5f57;
+            box-shadow: 16px 0 0 #febc2e, 32px 0 0 #28c840;
+            margin-right: 36px;
+            flex-shrink: 0;
+        }
+        html[data-theme="macos-dock"] .brand-mark {
+            border-radius: 10px;
+            background: linear-gradient(135deg, #007aff, #5856d6);
+            color: #ffffff;
+            border: 0;
+        }
+        html[data-theme="macos-dock"] .theme-toggle,
+        html[data-theme="macos-dock"] .theme-menu,
+        html[data-theme="macos-dock"] .theme-option {
+            border-radius: 14px;
+        }
+        html[data-theme="macos-dock"] .command-center {
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.66);
+            border: 1px solid rgba(255, 255, 255, 0.88);
+        }
+        html[data-theme="macos-dock"] .search-box {
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.85);
+        }
+        html[data-theme="macos-dock"] .filter-tab {
+            border-radius: 10px;
+        }
+        html[data-theme="macos-dock"] .filter-tab::before {
+            display: none;
+        }
+        html[data-theme="macos-dock"] .filter-tab.active {
+            background: #007aff;
+            color: #ffffff;
+            border-color: #007aff;
+        }
+        html[data-theme="macos-dock"] .grid {
+            grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+            gap: 16px;
+        }
+        html[data-theme="macos-dock"] .card {
+            min-height: 186px;
+            border-radius: 22px;
+            padding: 20px 18px;
+            align-items: center;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.64);
+            border: 1px solid rgba(255, 255, 255, 0.86);
+        }
+        html[data-theme="macos-dock"] .card::after {
+            display: none;
+        }
+        html[data-theme="macos-dock"] .card-icon {
+            width: 54px;
+            height: 54px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.92);
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+        }
+        html[data-theme="macos-dock"] .card-title {
+            padding-right: 0;
+            font-size: 0.95rem;
+        }
+        html[data-theme="macos-dock"] .card-desc {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            font-size: 0.72rem;
+        }
+        html[data-theme="macos-dock"] .card-footer {
+            width: 100%;
+            justify-content: center;
+            gap: 6px;
+            border-top-style: solid;
+        }
+        html[data-theme="macos-dock"] .card:hover {
+            transform: translateY(-6px) scale(1.02);
+            background: rgba(255, 255, 255, 0.88);
+        }
+
+        /* =========================================================
+           5. CAD 工程蓝图 · Blueprint — 工程图纸与虚线尺寸标注
+           ========================================================= */
+        html[data-theme="blueprint-cad"] body {
+            background: #082340;
+        }
+        html[data-theme="blueprint-cad"] .page-grid {
+            background-image:
+                linear-gradient(rgba(164, 212, 255, 0.22) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(164, 212, 255, 0.22) 1px, transparent 1px),
+                linear-gradient(rgba(164, 212, 255, 0.08) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(164, 212, 255, 0.08) 1px, transparent 1px);
+            background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+            mask-image: none;
+            -webkit-mask-image: none;
+        }
+        html[data-theme="blueprint-cad"] .topbar,
+        html[data-theme="blueprint-cad"] .command-center {
+            border: 1px dashed rgba(255, 255, 255, 0.65);
+            background: rgba(8, 35, 64, 0.9);
+        }
+        html[data-theme="blueprint-cad"] .brand-mark {
+            background: transparent;
+            color: #ffffff;
+            border: 1px solid #ffffff;
+        }
+        html[data-theme="blueprint-cad"] .card {
+            border: 1px dashed rgba(164, 212, 255, 0.55);
+            background: rgba(9, 40, 74, 0.85);
+        }
+        html[data-theme="blueprint-cad"] .card::after {
+            content: "DWG-" counter(tool-card, decimal-leading-zero);
+            color: #7dd3fc;
+            border: 1px solid rgba(164, 212, 255, 0.45);
+            padding: 1px 5px;
+        }
+        html[data-theme="blueprint-cad"] .card:hover {
+            border-style: solid;
+            border-color: #ffffff;
+            background: rgba(14, 56, 102, 0.95);
+        }
+
+        /* =========================================================
+           6. 粘土软萌拟态 · Clay Soft — 膨胀立体浮雕卡片
+           ========================================================= */
+        html[data-theme="clay-soft"] body {
+            background: #ece7f8;
+        }
+        html[data-theme="clay-soft"] .page-grid,
+        html[data-theme="clay-soft"] .scanlines,
+        html[data-theme="clay-soft"] .topbar::before,
+        html[data-theme="clay-soft"] .topbar::after,
+        html[data-theme="clay-soft"] .card::before {
+            display: none;
+        }
+        html[data-theme="clay-soft"] .topbar {
+            border-radius: 26px;
+            background: #f7f4ff;
+            border: 0;
+            box-shadow: 0 14px 28px rgba(124, 58, 237, 0.14), inset 0 -6px 12px rgba(167, 139, 250, 0.2), inset 0 6px 10px #ffffff;
+        }
+        html[data-theme="clay-soft"] .brand-mark {
+            border-radius: 14px;
+            background: linear-gradient(145deg, #8b5cf6, #6d28d9);
+            color: #ffffff;
+            border: 0;
+            box-shadow: 0 6px 14px rgba(124, 58, 237, 0.35);
+        }
+        html[data-theme="clay-soft"] .theme-toggle,
+        html[data-theme="clay-soft"] .theme-menu,
+        html[data-theme="clay-soft"] .theme-option {
+            border-radius: 18px;
+        }
+        html[data-theme="clay-soft"] .command-center {
+            border-radius: 30px;
+            border: 0;
+            background: #f7f4ff;
+            box-shadow: 0 18px 34px rgba(124, 58, 237, 0.13), inset 0 -8px 14px rgba(167, 139, 250, 0.2), inset 0 6px 12px #ffffff;
+        }
+        html[data-theme="clay-soft"] .command-head {
+            border-radius: 30px 30px 0 0;
+        }
+        html[data-theme="clay-soft"] .search-box {
+            border-radius: 20px;
+            border: 0;
+            background: #ece7f8;
+            box-shadow: inset 3px 3px 8px rgba(124, 58, 237, 0.14), inset -3px -3px 8px #ffffff;
+        }
+        html[data-theme="clay-soft"] .filter-tabs {
+            border-top: 0;
+        }
+        html[data-theme="clay-soft"] .filter-tab {
+            border-radius: 999px;
+            background: #ece7f8;
+        }
+        html[data-theme="clay-soft"] .filter-tab::before {
+            display: none;
+        }
+        html[data-theme="clay-soft"] .filter-tab.active {
+            background: linear-gradient(135deg, #8b5cf6, #ec4899);
+            color: #ffffff;
+            box-shadow: 0 8px 16px rgba(124, 58, 237, 0.28);
+        }
+        html[data-theme="clay-soft"] .grid {
+            gap: 22px;
+        }
+        html[data-theme="clay-soft"] .card {
+            border-radius: 30px;
+            border: 0;
+            background: #f7f4ff;
+            box-shadow: 0 16px 32px rgba(124, 58, 237, 0.14), inset 0 -8px 16px rgba(167, 139, 250, 0.22), inset 0 8px 12px #ffffff;
+        }
+        html[data-theme="clay-soft"] .card:hover {
+            transform: translateY(-6px) scale(1.01);
+            box-shadow: 0 24px 42px rgba(124, 58, 237, 0.22), inset 0 -8px 16px rgba(244, 114, 182, 0.26), inset 0 8px 12px #ffffff;
+        }
+        html[data-theme="clay-soft"] .card-icon {
+            border-radius: 18px;
+            border: 0;
+            background: #ede9fe;
+            box-shadow: inset 0 -4px 8px rgba(139, 92, 246, 0.18), inset 0 4px 6px #ffffff;
+        }
+
+        /* =========================================================
+           7. 复古铅字报刊 · Times Press — 报头双线与三栏报纸版面
+           ========================================================= */
+        html[data-theme="newspaper-times"] body {
+            background: #e9e2d0;
+        }
+        html[data-theme="newspaper-times"] .page-grid,
+        html[data-theme="newspaper-times"] .ambient,
+        html[data-theme="newspaper-times"] .scanlines,
+        html[data-theme="newspaper-times"] .topbar::before,
+        html[data-theme="newspaper-times"] .topbar::after,
+        html[data-theme="newspaper-times"] .card::before {
+            display: none;
+        }
+        html[data-theme="newspaper-times"] .topbar {
+            position: static;
+            background: transparent;
+            border: 0;
+            border-top: 4px double #1c1915;
+            border-bottom: 4px double #1c1915;
+            box-shadow: none;
+            padding: 14px 4px;
+        }
+        html[data-theme="newspaper-times"] .brand-mark {
+            background: #8b1e1e;
+            color: #f8f4ea;
+            border-color: #1c1915;
+            box-shadow: none;
+        }
+        html[data-theme="newspaper-times"] .brand-copy strong {
+            font-size: 1.18rem;
+            letter-spacing: 0.04em;
+        }
+        html[data-theme="newspaper-times"] .command-center {
+            background: #f3ede0;
+            border: 1px solid #1c1915;
+            box-shadow: none;
+        }
+        html[data-theme="newspaper-times"] .command-head {
+            background: #1c1915;
+            color: #f3ede0;
+        }
+        html[data-theme="newspaper-times"] .command-head strong {
+            color: #f3ede0;
+        }
+        html[data-theme="newspaper-times"] .filter-tab.active {
+            background: #8b1e1e;
+            color: #f8f4ea;
+            border-color: #1c1915;
+        }
+        html[data-theme="newspaper-times"] .grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0;
+            border-top: 2px solid #1c1915;
+            border-left: 1px solid #b8ae99;
+            background: #f3ede0;
+        }
+        html[data-theme="newspaper-times"] .card {
+            border: 0;
+            border-right: 1px solid #b8ae99;
+            border-bottom: 1px solid #b8ae99;
+            box-shadow: none;
+            backdrop-filter: none;
+        }
+        html[data-theme="newspaper-times"] .card::after {
+            content: "COLUMN " counter(tool-card, decimal-leading-zero);
+            color: #8b1e1e;
+            font-weight: 700;
+        }
+        html[data-theme="newspaper-times"] .card:hover {
+            transform: none;
+            background: #fbf8f1;
+            box-shadow: inset 0 3px 0 #8b1e1e;
+        }
+
+        /* =========================================================
+           8. 街机像素 · 8-Bit Arcade — 像素阶梯外框与荧光关卡卡带
+           ========================================================= */
+        html[data-theme="arcade-pixel"] body {
+            background: #120f24;
+        }
+        html[data-theme="arcade-pixel"] .topbar {
+            background: #1d1838;
+            border: 3px solid #ffe600;
+            box-shadow: 0 0 0 3px #120f24, 0 0 0 6px #00f5d4;
+        }
+        html[data-theme="arcade-pixel"] .topbar::before,
+        html[data-theme="arcade-pixel"] .topbar::after,
+        html[data-theme="arcade-pixel"] .card::before {
+            display: none;
+        }
+        html[data-theme="arcade-pixel"] .brand-mark {
+            background: #ffe600;
+            color: #120f24;
+            border: 2px solid #ffffff;
+        }
+        html[data-theme="arcade-pixel"] .command-center {
+            border: 3px solid #00f5d4;
+            background: #1d1838;
+            box-shadow: 6px 6px 0 #ff007f;
+        }
+        html[data-theme="arcade-pixel"] .filter-tab.active {
+            background: #ffe600;
+            color: #120f24;
+            border-color: #ffffff;
+            font-weight: 800;
+        }
+        html[data-theme="arcade-pixel"] .grid {
+            gap: 20px;
+        }
+        html[data-theme="arcade-pixel"] .card {
+            background: #1d1838;
+            border: 3px solid #4d4285;
+            box-shadow: 5px 5px 0 #00f5d4;
+        }
+        html[data-theme="arcade-pixel"] .card::after {
+            content: "LVL " counter(tool-card, decimal-leading-zero);
+            color: #ffe600;
+            font-weight: 800;
+        }
+        html[data-theme="arcade-pixel"] .card:hover {
+            transform: translate(-3px, -3px);
+            border-color: #ffe600;
+            box-shadow: 7px 7px 0 #ff007f;
+        }
+
+        /* =========================================================
+           9. 和风竹纸 · Zen Washi — 超大留白与朱红印章序号
+           ========================================================= */
+        html[data-theme="zen-washi"] body {
+            background: #f6f4ee;
+        }
+        html[data-theme="zen-washi"] .page-grid,
+        html[data-theme="zen-washi"] .ambient,
+        html[data-theme="zen-washi"] .scanlines,
+        html[data-theme="zen-washi"] .topbar::before,
+        html[data-theme="zen-washi"] .topbar::after,
+        html[data-theme="zen-washi"] .card::before {
+            display: none;
+        }
+        html[data-theme="zen-washi"] .topbar {
+            background: rgba(251, 250, 246, 0.92);
+            border: 1px solid #dcd8cc;
+            box-shadow: 0 6px 24px rgba(39, 43, 38, 0.04);
+        }
+        html[data-theme="zen-washi"] .brand-mark {
+            background: #c94a38;
+            color: #fffaf5;
+            border-radius: 4px;
+            border: 0;
+            box-shadow: none;
+        }
+        html[data-theme="zen-washi"] .command-center {
+            background: #fbfaf6;
+            border: 1px solid #dcd8cc;
+            box-shadow: none;
+        }
+        html[data-theme="zen-washi"] .filter-tab.active {
+            background: #4a6b53;
+            color: #ffffff;
+            border-color: #4a6b53;
+        }
+        html[data-theme="zen-washi"] .grid {
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+        }
+        html[data-theme="zen-washi"] .card {
+            padding: 26px;
+            background: #fbfaf6;
+            border: 1px solid #dcd8cc;
+            box-shadow: 0 8px 24px rgba(39, 43, 38, 0.04);
+        }
+        html[data-theme="zen-washi"] .card::after {
+            content: counter(tool-card, decimal-leading-zero);
+            top: 18px;
+            right: 18px;
+            padding: 3px 6px;
+            border: 1.5px solid #c94a38;
+            color: #c94a38;
+            font-weight: 700;
+        }
+        html[data-theme="zen-washi"] .card:hover {
+            transform: translateY(-3px);
+            border-color: #4a6b53;
+            box-shadow: 0 14px 30px rgba(74, 107, 83, 0.1);
+        }
+
+        /* =========================================================
+           10. 极光便当 · Aurora Bento — 错落跨列 Bento 仪表盘网格
+           ========================================================= */
+        html[data-theme="aurora-bento"] body {
+            background:
+                radial-gradient(ellipse at 15% 5%, rgba(52, 211, 153, 0.24), transparent 46%),
+                radial-gradient(ellipse at 85% 20%, rgba(129, 140, 248, 0.22), transparent 46%),
+                #070b14;
+        }
+        html[data-theme="aurora-bento"] .page-grid,
+        html[data-theme="aurora-bento"] .scanlines,
+        html[data-theme="aurora-bento"] .topbar::before,
+        html[data-theme="aurora-bento"] .topbar::after {
+            display: none;
+        }
+        html[data-theme="aurora-bento"] .topbar {
+            border-radius: 20px;
+            background: rgba(15, 23, 42, 0.72);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+        }
+        html[data-theme="aurora-bento"] .brand-mark {
+            border-radius: 12px;
+            background: linear-gradient(135deg, #34d399, #818cf8);
+            color: #070b14;
+            border: 0;
+        }
+        html[data-theme="aurora-bento"] .theme-toggle,
+        html[data-theme="aurora-bento"] .theme-menu,
+        html[data-theme="aurora-bento"] .theme-option {
+            border-radius: 14px;
+        }
+        html[data-theme="aurora-bento"] .command-center {
+            border-radius: 24px;
+            background: rgba(15, 23, 42, 0.74);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+        }
+        html[data-theme="aurora-bento"] .command-head {
+            border-radius: 24px 24px 0 0;
+        }
+        html[data-theme="aurora-bento"] .search-box,
+        html[data-theme="aurora-bento"] .filter-tab {
+            border-radius: 12px;
+        }
+        html[data-theme="aurora-bento"] .filter-tab.active {
+            background: linear-gradient(135deg, rgba(52, 211, 153, 0.22), rgba(129, 140, 248, 0.22));
+            color: #34d399;
+            border-color: rgba(52, 211, 153, 0.55);
+        }
+        html[data-theme="aurora-bento"] .grid {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            grid-auto-flow: dense;
+            gap: 16px;
+        }
+        html[data-theme="aurora-bento"] .card {
+            border-radius: 22px;
+            background: rgba(15, 23, 42, 0.76);
+            border: 1px solid rgba(148, 163, 184, 0.18);
+        }
+        html[data-theme="aurora-bento"] .card:nth-child(1),
+        html[data-theme="aurora-bento"] .card:nth-child(6),
+        html[data-theme="aurora-bento"] .card:nth-child(11),
+        html[data-theme="aurora-bento"] .card:nth-child(17) {
+            grid-column: span 2;
+            background: linear-gradient(145deg, rgba(20, 35, 58, 0.9), rgba(15, 23, 42, 0.85));
+            border-color: rgba(52, 211, 153, 0.34);
+        }
+        html[data-theme="aurora-bento"] .card-icon {
+            border-radius: 14px;
+        }
+        html[data-theme="aurora-bento"] .card:hover {
+            border-color: #34d399;
+            box-shadow: 0 20px 42px rgba(52, 211, 153, 0.16);
+        }
+
+        @media (max-width: 960px) {
+            html[data-theme="newspaper-times"] .grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            html[data-theme="aurora-bento"] .grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+        @media (max-width: 620px) {
+            html[data-theme="eink-paper"] .card {
+                grid-template-columns: 36px 1fr;
+            }
+            html[data-theme="eink-paper"] .card::after,
+            html[data-theme="eink-paper"] .card-footer {
+                display: none;
+            }
+            html[data-theme="newspaper-times"] .grid,
+            html[data-theme="aurora-bento"] .grid {
+                grid-template-columns: 1fr;
+            }
+            html[data-theme="aurora-bento"] .card:nth-child(1),
+            html[data-theme="aurora-bento"] .card:nth-child(6),
+            html[data-theme="aurora-bento"] .card:nth-child(11),
+            html[data-theme="aurora-bento"] .card:nth-child(17) {
+                grid-column: span 1;
+            }
+            html[data-theme="macos-dock"] .brand::before {
+                display: none;
+            }
+        }
+
         @media (prefers-reduced-motion: reduce) {
             *,
             *::before,
@@ -1937,7 +3024,57 @@
                     </svg>
                 </button>
                 <div class="theme-menu" id="themeMenu" role="menu" aria-label="选择界面主题">
-                    <div class="theme-menu-head"><span>界面主题</span><span>15 THEMES</span></div>
+                    <div class="theme-menu-head"><span>界面主题</span><span>25 THEMES</span></div>
+                    <button class="theme-option" type="button" role="menuitemradio" aria-checked="false" data-theme-option="eink-paper" style="--swatch-a:#f4f1ea;--swatch-b:#161616">
+                        <i class="theme-swatch" aria-hidden="true"></i>
+                        <span class="theme-option-copy"><strong>墨水屏阅读器</strong><small>E-INK · 单栏反色清单</small></span>
+                        <span class="theme-check" aria-hidden="true">✓</span>
+                    </button>
+                    <button class="theme-option" type="button" role="menuitemradio" aria-checked="false" data-theme-option="brutal-bauhaus" style="--swatch-a:#e1251b;--swatch-b:#ffdd00">
+                        <i class="theme-swatch" aria-hidden="true"></i>
+                        <span class="theme-option-copy"><strong>包豪斯几何</strong><small>BAUHAUS · 三原色粗框</small></span>
+                        <span class="theme-check" aria-hidden="true">✓</span>
+                    </button>
+                    <button class="theme-option" type="button" role="menuitemradio" aria-checked="false" data-theme-option="win95-retro" style="--swatch-a:#008080;--swatch-b:#c0c0c0">
+                        <i class="theme-swatch" aria-hidden="true"></i>
+                        <span class="theme-option-copy"><strong>Win95 复古桌面</strong><small>CLASSIC 95 · 3D 斜面窗口</small></span>
+                        <span class="theme-check" aria-hidden="true">✓</span>
+                    </button>
+                    <button class="theme-option" type="button" role="menuitemradio" aria-checked="false" data-theme-option="macos-dock" style="--swatch-a:#007aff;--swatch-b:#dde5f0">
+                        <i class="theme-swatch" aria-hidden="true"></i>
+                        <span class="theme-option-copy"><strong>灵动启动台</strong><small>LAUNCHPAD · 居中磨砂方阵</small></span>
+                        <span class="theme-check" aria-hidden="true">✓</span>
+                    </button>
+                    <button class="theme-option" type="button" role="menuitemradio" aria-checked="false" data-theme-option="blueprint-cad" style="--swatch-a:#082340;--swatch-b:#7dd3fc">
+                        <i class="theme-swatch" aria-hidden="true"></i>
+                        <span class="theme-option-copy"><strong>CAD 工程蓝图</strong><small>BLUEPRINT · 刻度虚线图纸</small></span>
+                        <span class="theme-check" aria-hidden="true">✓</span>
+                    </button>
+                    <button class="theme-option" type="button" role="menuitemradio" aria-checked="false" data-theme-option="clay-soft" style="--swatch-a:#8b5cf6;--swatch-b:#f472b6">
+                        <i class="theme-swatch" aria-hidden="true"></i>
+                        <span class="theme-option-copy"><strong>粘土软萌拟态</strong><small>CLAYMORPH · 立体浮雕</small></span>
+                        <span class="theme-check" aria-hidden="true">✓</span>
+                    </button>
+                    <button class="theme-option" type="button" role="menuitemradio" aria-checked="false" data-theme-option="newspaper-times" style="--swatch-a:#e9e2d0;--swatch-b:#8b1e1e">
+                        <i class="theme-swatch" aria-hidden="true"></i>
+                        <span class="theme-option-copy"><strong>复古铅字报刊</strong><small>TIMES PRESS · 三栏报版</small></span>
+                        <span class="theme-check" aria-hidden="true">✓</span>
+                    </button>
+                    <button class="theme-option" type="button" role="menuitemradio" aria-checked="false" data-theme-option="arcade-pixel" style="--swatch-a:#ffe600;--swatch-b:#ff007f">
+                        <i class="theme-swatch" aria-hidden="true"></i>
+                        <span class="theme-option-copy"><strong>8-Bit 街机厅</strong><small>ARCADE · 像素卡带关卡</small></span>
+                        <span class="theme-check" aria-hidden="true">✓</span>
+                    </button>
+                    <button class="theme-option" type="button" role="menuitemradio" aria-checked="false" data-theme-option="zen-washi" style="--swatch-a:#4a6b53;--swatch-b:#c94a38">
+                        <i class="theme-swatch" aria-hidden="true"></i>
+                        <span class="theme-option-copy"><strong>和风竹纸禅意</strong><small>ZEN WASHI · 留白印章</small></span>
+                        <span class="theme-check" aria-hidden="true">✓</span>
+                    </button>
+                    <button class="theme-option" type="button" role="menuitemradio" aria-checked="false" data-theme-option="aurora-bento" style="--swatch-a:#34d399;--swatch-b:#818cf8">
+                        <i class="theme-swatch" aria-hidden="true"></i>
+                        <span class="theme-option-copy"><strong>极光便当网格</strong><small>BENTO GRID · 错落跨列</small></span>
+                        <span class="theme-check" aria-hidden="true">✓</span>
+                    </button>
                     <button class="theme-option" type="button" role="menuitemradio" aria-checked="false" data-theme-option="aqua-2027" style="--swatch-a:#5cc8c5;--swatch-b:#0f8b94">
                         <i class="theme-swatch" aria-hidden="true"></i>
                         <span class="theme-option-copy"><strong>2027 水漾蓝</strong><small>AQUA SPLASH · 液态胶囊</small></span>
@@ -2398,7 +3535,17 @@
             'cloud-2026': { label: '2026 云舞白', color: '#f1efe9' },
             'mocha-2025': { label: '2025 摩卡慕斯', color: '#17110e' },
             'peach-2024': { label: '2024 柔和桃', color: '#fff5ee' },
-            'magenta-2023': { label: '2023 非凡洋红', color: '#110509' }
+            'magenta-2023': { label: '2023 非凡洋红', color: '#110509' },
+            'eink-paper': { label: '墨水屏阅读器', color: '#eae6dc' },
+            'brutal-bauhaus': { label: '包豪斯几何', color: '#f4efe6' },
+            'win95-retro': { label: 'Win95 复古桌面', color: '#008080' },
+            'macos-dock': { label: '灵动启动台', color: '#dde5f0' },
+            'blueprint-cad': { label: 'CAD 工程蓝图', color: '#082340' },
+            'clay-soft': { label: '粘土软萌拟态', color: '#ece7f8' },
+            'newspaper-times': { label: '复古铅字报刊', color: '#e9e2d0' },
+            'arcade-pixel': { label: '8-Bit 街机厅', color: '#120f24' },
+            'zen-washi': { label: '和风竹纸禅意', color: '#f6f4ee' },
+            'aurora-bento': { label: '极光便当网格', color: '#070b14' }
         };
 
         let currentCat = 'all';
