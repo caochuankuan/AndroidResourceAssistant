@@ -6,10 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="安卓资源、数据文件与实用工具的综合入口面板">
     <meta name="theme-color" id="metaThemeColor" content="#03070b">
-    <title>开发资源工具箱 · 实用工具入口</title>
+    <title>Yujian 遇见 · 工具与资源工作台</title>
     <script>
         (() => {
-            const themes = ['cyber', 'matrix', 'synth', 'amber', 'ocean', 'sakura', 'crimson', 'graphite', 'daylight', 'ice'];
+            const themes = ['cyber', 'matrix', 'synth', 'amber', 'ocean', 'sakura', 'crimson', 'graphite', 'daylight', 'ice', 'aqua-2027', 'cloud-2026', 'mocha-2025', 'peach-2024', 'magenta-2023'];
             try {
                 const savedTheme = localStorage.getItem('android-resource-assistant-theme');
                 if (themes.includes(savedTheme)) {
@@ -253,6 +253,126 @@
             --ambient-b: rgba(0, 168, 150, 0.07);
         }
 
+        html[data-theme="aqua-2027"] {
+            color-scheme: light;
+            --font-body: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            --bg: #eaf8f8;
+            --surface: rgba(255, 255, 255, 0.72);
+            --surface-strong: rgba(255, 255, 255, 0.94);
+            --surface-hover: rgba(255, 255, 255, 0.92);
+            --surface-rgb: 255, 255, 255;
+            --border: rgba(14, 138, 146, 0.16);
+            --border-strong: rgba(14, 138, 146, 0.45);
+            --text: #0b2e36;
+            --text-secondary: #3f6972;
+            --text-muted: #6c929a;
+            --accent: #0f8b94;
+            --accent-rgb: 15, 139, 148;
+            --accent-2: #5cc8c5;
+            --accent-2-rgb: 92, 200, 197;
+            --grid-line: transparent;
+            --scanline: transparent;
+            --shadow: rgba(11, 66, 77, 0.12);
+            --ambient-a: rgba(92, 200, 197, 0.34);
+            --ambient-b: rgba(56, 189, 248, 0.2);
+        }
+
+        html[data-theme="cloud-2026"] {
+            color-scheme: light;
+            --font-body: "PingFang SC", "Helvetica Neue", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+            --bg: #f1efe9;
+            --surface: #faf9f5;
+            --surface-strong: #ffffff;
+            --surface-hover: #ffffff;
+            --surface-rgb: 250, 249, 245;
+            --border: #dfdcd3;
+            --border-strong: #23211e;
+            --text: #1e1d1a;
+            --text-secondary: #5c5850;
+            --text-muted: #8b867c;
+            --accent: #23211e;
+            --accent-rgb: 35, 33, 30;
+            --accent-2: #8a7f70;
+            --accent-2-rgb: 138, 127, 112;
+            --grid-line: transparent;
+            --scanline: transparent;
+            --shadow: rgba(30, 29, 26, 0.08);
+            --ambient-a: transparent;
+            --ambient-b: transparent;
+        }
+
+        html[data-theme="mocha-2025"] {
+            color-scheme: dark;
+            --font-body: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+            --bg: #17110e;
+            --surface: rgba(37, 26, 21, 0.92);
+            --surface-strong: #241914;
+            --surface-hover: #31221b;
+            --surface-rgb: 37, 26, 21;
+            --border: rgba(200, 157, 132, 0.2);
+            --border-strong: rgba(217, 174, 148, 0.52);
+            --text: #f6ede6;
+            --text-secondary: #c7afa1;
+            --text-muted: #937b6e;
+            --accent: #d4a386;
+            --accent-rgb: 212, 163, 134;
+            --accent-2: #a47864;
+            --accent-2-rgb: 164, 120, 100;
+            --grid-line: transparent;
+            --scanline: transparent;
+            --shadow: rgba(7, 4, 3, 0.55);
+            --ambient-a: rgba(164, 120, 100, 0.2);
+            --ambient-b: rgba(212, 163, 134, 0.1);
+        }
+
+        html[data-theme="peach-2024"] {
+            color-scheme: light;
+            --font-body: "PingFang SC", "Quicksand", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+            --bg: #fff5ee;
+            --surface: #ffffff;
+            --surface-strong: #ffffff;
+            --surface-hover: #fffaf6;
+            --surface-rgb: 255, 255, 255;
+            --border: #f0beaa;
+            --border-strong: #4a251d;
+            --text: #3d1f18;
+            --text-secondary: #754c42;
+            --text-muted: #a1796f;
+            --accent: #e06d50;
+            --accent-rgb: 224, 109, 80;
+            --accent-2: #ffbe98;
+            --accent-2-rgb: 255, 190, 152;
+            --grid-line: transparent;
+            --scanline: transparent;
+            --shadow: rgba(145, 72, 52, 0.16);
+            --ambient-a: rgba(255, 190, 152, 0.36);
+            --ambient-b: rgba(255, 158, 128, 0.22);
+        }
+
+        html[data-theme="magenta-2023"] {
+            color-scheme: dark;
+            --font-body: "PingFang SC", "Helvetica Neue", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+            --bg: #110509;
+            --surface: #1b0810;
+            --surface-strong: #1e0912;
+            --surface-hover: #290b17;
+            --surface-rgb: 27, 8, 16;
+            --border: rgba(255, 92, 138, 0.26);
+            --border-strong: #ff4d7e;
+            --text: #fff0f4;
+            --text-secondary: #d4a6b5;
+            --text-muted: #9b6c7b;
+            --accent: #ff4d7e;
+            --accent-rgb: 255, 77, 126;
+            --accent-2: #f4c095;
+            --accent-2-rgb: 244, 192, 149;
+            --grid-line: transparent;
+            --scanline: transparent;
+            --shadow: rgba(0, 0, 0, 0.68);
+            --ambient-a: rgba(187, 38, 73, 0.28);
+            --ambient-b: rgba(255, 77, 126, 0.12);
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -426,6 +546,13 @@
             white-space: nowrap;
         }
 
+        .brand-copy span {
+            color: var(--text-muted);
+            font-size: 0.58rem;
+            letter-spacing: 0.08em;
+            white-space: nowrap;
+        }
+
         .topbar-right {
             display: flex;
             align-items: center;
@@ -515,7 +642,7 @@
             top: calc(100% + 10px);
             right: 0;
             z-index: 100;
-            width: 238px;
+            width: 258px;
             max-height: min(560px, calc(100vh - 100px));
             padding: 7px;
             display: none;
@@ -908,6 +1035,12 @@
             filter: brightness(0.68) saturate(1.2);
         }
 
+        html[data-theme="aqua-2027"] .card-icon svg,
+        html[data-theme="cloud-2026"] .card-icon svg,
+        html[data-theme="peach-2024"] .card-icon svg {
+            filter: brightness(0.66) saturate(1.25);
+        }
+
         .card-title {
             padding-right: 42px;
             color: var(--text);
@@ -1032,6 +1165,10 @@
                 font-size: 0.78rem;
             }
 
+            .brand-copy span {
+                font-size: 0.52rem;
+            }
+
             .topbar-right {
                 gap: 8px;
             }
@@ -1103,6 +1240,661 @@
             }
         }
 
+        /* =========================================================
+           2027 水漾蓝 · Aqua Splash — 液态水波玻璃 & 胶囊航标布局
+           ========================================================= */
+        html[data-theme="aqua-2027"] body {
+            background:
+                radial-gradient(circle at 12% 10%, rgba(92, 200, 197, 0.34), transparent 44%),
+                radial-gradient(circle at 86% 18%, rgba(56, 189, 248, 0.22), transparent 46%),
+                linear-gradient(180deg, #effbfb 0%, #dff4f5 100%);
+        }
+        html[data-theme="aqua-2027"] .page-grid,
+        html[data-theme="aqua-2027"] .scanlines {
+            display: none;
+        }
+        html[data-theme="aqua-2027"] .topbar {
+            border-radius: 999px;
+            padding: 8px 14px 8px 18px;
+            background: rgba(255, 255, 255, 0.68);
+            border: 1px solid rgba(255, 255, 255, 0.92);
+            box-shadow: 0 14px 36px rgba(15, 139, 148, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        }
+        html[data-theme="aqua-2027"] .topbar::before,
+        html[data-theme="aqua-2027"] .topbar::after {
+            display: none;
+        }
+        html[data-theme="aqua-2027"] .brand-mark {
+            border-radius: 999px;
+            background: linear-gradient(135deg, #5cc8c5, #0f8b94);
+            color: #ffffff;
+            border: 0;
+            box-shadow: 0 6px 16px rgba(15, 139, 148, 0.28);
+        }
+        html[data-theme="aqua-2027"] .theme-toggle {
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.78);
+            border-color: rgba(15, 139, 148, 0.22);
+        }
+        html[data-theme="aqua-2027"] .theme-menu {
+            border-radius: 22px;
+            padding: 10px;
+            border-color: rgba(15, 139, 148, 0.22);
+        }
+        html[data-theme="aqua-2027"] .theme-option {
+            border-radius: 14px;
+        }
+        html[data-theme="aqua-2027"] .toolbar {
+            margin-top: 26px;
+        }
+        html[data-theme="aqua-2027"] .command-center {
+            border-radius: 30px;
+            background: rgba(255, 255, 255, 0.64);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 20px 48px rgba(15, 139, 148, 0.1);
+        }
+        html[data-theme="aqua-2027"] .command-head {
+            background: rgba(92, 200, 197, 0.14);
+            border-bottom-color: rgba(15, 139, 148, 0.12);
+        }
+        html[data-theme="aqua-2027"] .command-body {
+            padding: 18px 20px 10px;
+        }
+        html[data-theme="aqua-2027"] .search-box {
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.88);
+            border: 1px solid rgba(15, 139, 148, 0.18);
+        }
+        html[data-theme="aqua-2027"] .search-box::before {
+            content: "~";
+        }
+        html[data-theme="aqua-2027"] .search-shortcut,
+        html[data-theme="aqua-2027"] .search-clear {
+            border-radius: 999px;
+        }
+        html[data-theme="aqua-2027"] .filter-tabs {
+            border-top: 0;
+            padding: 8px 20px 18px;
+            gap: 8px;
+        }
+        html[data-theme="aqua-2027"] .filter-tab {
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.56);
+            border: 1px solid rgba(15, 139, 148, 0.14);
+        }
+        html[data-theme="aqua-2027"] .filter-tab::before {
+            display: none;
+        }
+        html[data-theme="aqua-2027"] .filter-tab.active {
+            background: linear-gradient(135deg, #0f8b94, #3ab9b7);
+            color: #ffffff;
+            border-color: transparent;
+            box-shadow: 0 8px 18px rgba(15, 139, 148, 0.24);
+        }
+        html[data-theme="aqua-2027"] .grid {
+            grid-template-columns: repeat(auto-fill, minmax(276px, 1fr));
+            gap: 20px;
+        }
+        html[data-theme="aqua-2027"] .card {
+            border-radius: 26px;
+            padding: 24px;
+            background: rgba(255, 255, 255, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            box-shadow: 0 14px 36px rgba(11, 66, 77, 0.08);
+        }
+        html[data-theme="aqua-2027"] .card::before {
+            height: 4px;
+            background: linear-gradient(90deg, #5cc8c5, #38bdf8);
+        }
+        html[data-theme="aqua-2027"] .card::after {
+            content: counter(tool-card, decimal-leading-zero);
+            top: 18px;
+            right: 18px;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: rgba(92, 200, 197, 0.22);
+            color: #0b5d63;
+            font-weight: 700;
+        }
+        html[data-theme="aqua-2027"] .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 22px 46px rgba(15, 139, 148, 0.16);
+        }
+        html[data-theme="aqua-2027"] .card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, rgba(92, 200, 197, 0.26), rgba(56, 189, 248, 0.16));
+            border-color: rgba(15, 139, 148, 0.18);
+        }
+        html[data-theme="aqua-2027"] .card-footer {
+            border-top-style: solid;
+            border-top-color: rgba(15, 139, 148, 0.12);
+        }
+        html[data-theme="aqua-2027"] .card-footer > span:first-child::before {
+            content: "◦ ";
+            color: #0f8b94;
+        }
+
+        /* =========================================================
+           2026 云舞白 · Cloud Dancer — 极简杂志索引 & 双列目录布局
+           ========================================================= */
+        html[data-theme="cloud-2026"] body {
+            background: #f1efe9;
+        }
+        html[data-theme="cloud-2026"] .page-grid,
+        html[data-theme="cloud-2026"] .ambient,
+        html[data-theme="cloud-2026"] .scanlines {
+            display: none;
+        }
+        html[data-theme="cloud-2026"] .topbar {
+            position: static;
+            width: min(1240px, calc(100% - 48px));
+            margin-top: 22px;
+            padding: 12px 0;
+            background: transparent;
+            border: 0;
+            border-bottom: 2px solid #23211e;
+            box-shadow: none;
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+        }
+        html[data-theme="cloud-2026"] .topbar::before,
+        html[data-theme="cloud-2026"] .topbar::after {
+            display: none;
+        }
+        html[data-theme="cloud-2026"] .brand-mark {
+            border-radius: 0;
+            background: #23211e;
+            color: #f1efe9;
+            box-shadow: none;
+        }
+        html[data-theme="cloud-2026"] .brand-copy strong {
+            font-size: 1.04rem;
+            letter-spacing: 0.02em;
+        }
+        html[data-theme="cloud-2026"] .theme-toggle {
+            background: #faf9f5;
+            border: 1px solid #23211e;
+            color: #1e1d1a;
+        }
+        html[data-theme="cloud-2026"] .theme-menu {
+            border: 1px solid #23211e;
+            box-shadow: 6px 6px 0 #23211e;
+        }
+        html[data-theme="cloud-2026"] .toolbar {
+            width: min(1240px, calc(100% - 48px));
+            margin: 22px auto 18px;
+        }
+        html[data-theme="cloud-2026"] .command-center {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            align-items: center;
+            background: #faf9f5;
+            border: 1px solid #d2cec3;
+            box-shadow: none;
+        }
+        html[data-theme="cloud-2026"] .command-head {
+            grid-column: 1 / -1;
+            background: #eae6dc;
+            border-bottom: 1px solid #d2cec3;
+            color: #5c5850;
+        }
+        html[data-theme="cloud-2026"] .command-body {
+            padding: 12px 16px;
+        }
+        html[data-theme="cloud-2026"] .search-box {
+            min-height: 40px;
+            background: #ffffff;
+            border: 1px solid #d2cec3;
+        }
+        html[data-theme="cloud-2026"] .search-box::before {
+            content: "INDEX";
+            font-size: 0.65rem;
+            color: #8a7f70;
+            letter-spacing: 0.08em;
+        }
+        html[data-theme="cloud-2026"] .filter-tabs {
+            border-top: 0;
+            padding: 12px 16px 12px 0;
+        }
+        html[data-theme="cloud-2026"] .filter-tab::before {
+            display: none;
+        }
+        html[data-theme="cloud-2026"] .filter-tab.active {
+            background: #23211e;
+            color: #faf9f5;
+            border-color: #23211e;
+        }
+        html[data-theme="cloud-2026"] .container {
+            width: min(1240px, calc(100% - 48px));
+        }
+        html[data-theme="cloud-2026"] .grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0;
+            border-top: 1px solid #d2cec3;
+            border-left: 1px solid #d2cec3;
+        }
+        html[data-theme="cloud-2026"] .card {
+            min-height: 116px;
+            padding: 18px 22px;
+            display: grid;
+            grid-template-columns: 44px 1fr auto;
+            grid-template-rows: auto auto;
+            column-gap: 16px;
+            row-gap: 4px;
+            align-items: start;
+            background: #faf9f5;
+            border: 0;
+            border-right: 1px solid #d2cec3;
+            border-bottom: 1px solid #d2cec3;
+            box-shadow: none;
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+        }
+        html[data-theme="cloud-2026"] .card::before {
+            display: none;
+        }
+        html[data-theme="cloud-2026"] .card::after {
+            content: "No." counter(tool-card, decimal-leading-zero);
+            position: static;
+            grid-column: 3;
+            grid-row: 1;
+            align-self: center;
+            color: #8b867c;
+            font-size: 0.65rem;
+        }
+        html[data-theme="cloud-2026"] .card:hover {
+            transform: none;
+            background: #ffffff;
+            box-shadow: inset 3px 0 0 #23211e;
+        }
+        html[data-theme="cloud-2026"] .card-icon {
+            grid-column: 1;
+            grid-row: 1 / 3;
+            width: 44px;
+            height: 44px;
+            margin: 0;
+            background: #f1efe9;
+            border: 1px solid #d2cec3;
+        }
+        html[data-theme="cloud-2026"] .card-title {
+            grid-column: 2;
+            grid-row: 1;
+            padding-right: 0;
+            font-size: 0.96rem;
+        }
+        html[data-theme="cloud-2026"] .card-desc {
+            grid-column: 2;
+            grid-row: 2;
+            font-size: 0.75rem;
+            line-height: 1.55;
+        }
+        html[data-theme="cloud-2026"] .card-footer {
+            grid-column: 3;
+            grid-row: 2;
+            margin: 0;
+            padding: 0;
+            border-top: 0;
+            align-self: end;
+            gap: 6px;
+            color: #23211e;
+        }
+        html[data-theme="cloud-2026"] .card-footer > span:first-child::before {
+            display: none;
+        }
+
+        /* =========================================================
+           2025 摩卡慕斯 · Mocha Mousse — 温润焦糖双栏工作台布局
+           ========================================================= */
+        html[data-theme="mocha-2025"] body {
+            display: grid;
+            grid-template-columns: 290px minmax(0, 1fr);
+            grid-template-rows: auto 1fr;
+            align-items: start;
+            column-gap: 28px;
+            width: min(1320px, 100%);
+            margin: 0 auto;
+            padding: 26px 28px 60px;
+            background:
+                radial-gradient(circle at 8% 12%, rgba(164, 120, 100, 0.2), transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(212, 163, 134, 0.1), transparent 42%),
+                #17110e;
+        }
+        html[data-theme="mocha-2025"] .page-grid,
+        html[data-theme="mocha-2025"] .scanlines {
+            display: none;
+        }
+        html[data-theme="mocha-2025"] .topbar {
+            grid-column: 1 / -1;
+            width: 100%;
+            position: relative;
+            top: 0;
+            margin-top: 0;
+            margin-bottom: 24px;
+            border-radius: 18px;
+            background: rgba(37, 26, 21, 0.9);
+            border: 1px solid rgba(212, 163, 134, 0.22);
+        }
+        html[data-theme="mocha-2025"] .topbar::before,
+        html[data-theme="mocha-2025"] .topbar::after {
+            display: none;
+        }
+        html[data-theme="mocha-2025"] .brand-mark {
+            border-radius: 12px;
+            background: #a47864;
+            color: #fff6f0;
+            border: 0;
+        }
+        html[data-theme="mocha-2025"] .theme-toggle {
+            border-radius: 12px;
+        }
+        html[data-theme="mocha-2025"] .theme-menu {
+            border-radius: 16px;
+        }
+        html[data-theme="mocha-2025"] .theme-option {
+            border-radius: 10px;
+        }
+        html[data-theme="mocha-2025"] .toolbar {
+            grid-column: 1;
+            width: 100%;
+            margin: 0;
+            position: sticky;
+            top: 22px;
+        }
+        html[data-theme="mocha-2025"] .command-center {
+            border-radius: 20px;
+            background: rgba(37, 26, 21, 0.92);
+            border: 1px solid rgba(212, 163, 134, 0.22);
+        }
+        html[data-theme="mocha-2025"] .command-head {
+            border-radius: 20px 20px 0 0;
+        }
+        html[data-theme="mocha-2025"] .search-box {
+            border-radius: 12px;
+        }
+        html[data-theme="mocha-2025"] .search-box::before {
+            content: "☕";
+            font-size: 0.78rem;
+        }
+        html[data-theme="mocha-2025"] .filter-tabs {
+            flex-direction: column;
+            align-items: stretch;
+            padding: 12px 14px 16px;
+            gap: 6px;
+            overflow-x: visible;
+        }
+        html[data-theme="mocha-2025"] .filter-tab {
+            text-align: left;
+            border-radius: 12px;
+            padding: 10px 14px;
+        }
+        html[data-theme="mocha-2025"] .filter-tab::before {
+            content: "◆";
+            font-size: 0.52rem;
+        }
+        html[data-theme="mocha-2025"] .filter-tab.active {
+            background: linear-gradient(90deg, rgba(164, 120, 100, 0.36), rgba(212, 163, 134, 0.14));
+            color: #f6ede6;
+            border-color: rgba(212, 163, 134, 0.45);
+        }
+        html[data-theme="mocha-2025"] .container {
+            grid-column: 2;
+            width: 100%;
+        }
+        html[data-theme="mocha-2025"] .grid {
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 16px;
+        }
+        html[data-theme="mocha-2025"] .card {
+            border-radius: 18px;
+            border: 1px solid rgba(212, 163, 134, 0.2);
+            border-left: 4px solid #a47864;
+            background: linear-gradient(160deg, rgba(45, 31, 25, 0.94), rgba(30, 20, 16, 0.94));
+        }
+        html[data-theme="mocha-2025"] .card::before {
+            display: none;
+        }
+        html[data-theme="mocha-2025"] .card::after {
+            content: "#" counter(tool-card, decimal-leading-zero);
+            color: #937b6e;
+        }
+        html[data-theme="mocha-2025"] .card-icon {
+            border-radius: 12px;
+            background: rgba(212, 163, 134, 0.12);
+            border-color: rgba(212, 163, 134, 0.24);
+        }
+
+        /* =========================================================
+           2024 柔和桃 · Peach Fuzz — 新复古硬边糖果卡片布局
+           ========================================================= */
+        html[data-theme="peach-2024"] body {
+            background:
+                radial-gradient(circle at 85% 8%, rgba(255, 190, 152, 0.42), transparent 36%),
+                radial-gradient(circle at 12% 85%, rgba(255, 158, 128, 0.24), transparent 40%),
+                #fff5ee;
+        }
+        html[data-theme="peach-2024"] .page-grid,
+        html[data-theme="peach-2024"] .scanlines {
+            display: none;
+        }
+        html[data-theme="peach-2024"] .topbar {
+            border-radius: 18px;
+            background: #ffffff;
+            border: 2px solid #4a251d;
+            box-shadow: 5px 5px 0 #ffbe98;
+        }
+        html[data-theme="peach-2024"] .topbar::before,
+        html[data-theme="peach-2024"] .topbar::after {
+            display: none;
+        }
+        html[data-theme="peach-2024"] .brand-mark {
+            border-radius: 10px;
+            background: #ffbe98;
+            color: #4a251d;
+            border: 2px solid #4a251d;
+            box-shadow: none;
+        }
+        html[data-theme="peach-2024"] .theme-toggle {
+            border-radius: 12px;
+            background: #fff3ea;
+            border: 2px solid #4a251d;
+            color: #4a251d;
+        }
+        html[data-theme="peach-2024"] .theme-menu {
+            border-radius: 16px;
+            border: 2px solid #4a251d;
+            box-shadow: 6px 6px 0 #ffbe98;
+        }
+        html[data-theme="peach-2024"] .theme-option {
+            border-radius: 10px;
+        }
+        html[data-theme="peach-2024"] .command-center {
+            border-radius: 22px;
+            background: #ffffff;
+            border: 2px solid #4a251d;
+            box-shadow: 6px 6px 0 #ffbe98;
+        }
+        html[data-theme="peach-2024"] .command-head {
+            border-radius: 20px 20px 0 0;
+            background: #ffe3d1;
+            border-bottom: 2px solid #4a251d;
+            color: #4a251d;
+        }
+        html[data-theme="peach-2024"] .search-box {
+            border-radius: 14px;
+            background: #fff8f3;
+            border: 2px solid #4a251d;
+        }
+        html[data-theme="peach-2024"] .search-box::before {
+            content: "★";
+            color: #e06d50;
+        }
+        html[data-theme="peach-2024"] .filter-tabs {
+            border-top: 2px dashed #f0beaa;
+            gap: 8px;
+        }
+        html[data-theme="peach-2024"] .filter-tab {
+            border-radius: 999px;
+            border: 1.5px solid #e7b5a1;
+        }
+        html[data-theme="peach-2024"] .filter-tab::before {
+            display: none;
+        }
+        html[data-theme="peach-2024"] .filter-tab.active {
+            background: #ffbe98;
+            color: #3d1f18;
+            border: 2px solid #4a251d;
+            font-weight: 700;
+            box-shadow: 2px 2px 0 #4a251d;
+        }
+        html[data-theme="peach-2024"] .card {
+            border-radius: 20px;
+            background: #ffffff;
+            border: 2px solid #4a251d;
+            box-shadow: 5px 5px 0 #ffbe98;
+        }
+        html[data-theme="peach-2024"] .card::before {
+            display: none;
+        }
+        html[data-theme="peach-2024"] .card::after {
+            content: "0" counter(tool-card);
+            top: 16px;
+            right: 16px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: #ffe3d1;
+            border: 1.5px solid #4a251d;
+            color: #4a251d;
+            font-weight: 700;
+        }
+        html[data-theme="peach-2024"] .card:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 8px 8px 0 #e06d50;
+        }
+        html[data-theme="peach-2024"] .card-icon {
+            border-radius: 14px;
+            background: #ffe8da;
+            border: 2px solid #4a251d;
+        }
+        html[data-theme="peach-2024"] .card-footer {
+            border-top: 2px dotted #f0beaa;
+            color: #d95d3f;
+        }
+
+        /* =========================================================
+           2023 非凡洋红 · Viva Magenta — 高反差洋红斜切棱角布局
+           ========================================================= */
+        html[data-theme="magenta-2023"] body {
+            background:
+                radial-gradient(circle at 20% 0%, rgba(187, 38, 73, 0.34), transparent 45%),
+                radial-gradient(circle at 85% 90%, rgba(255, 77, 126, 0.16), transparent 45%),
+                #110509;
+        }
+        html[data-theme="magenta-2023"] .page-grid {
+            background-image: radial-gradient(rgba(255, 77, 126, 0.14) 1px, transparent 1px);
+            background-size: 26px 26px;
+        }
+        html[data-theme="magenta-2023"] .topbar {
+            border: 1px solid rgba(255, 77, 126, 0.38);
+            background: rgba(24, 7, 14, 0.9);
+            box-shadow: 0 18px 46px rgba(187, 38, 73, 0.22);
+        }
+        html[data-theme="magenta-2023"] .topbar::before,
+        html[data-theme="magenta-2023"] .topbar::after {
+            border-color: #ff4d7e;
+        }
+        html[data-theme="magenta-2023"] .theme-menu {
+            border-color: rgba(255, 77, 126, 0.48);
+            background: #1b0810;
+            box-shadow: 0 24px 56px rgba(0, 0, 0, 0.78), 0 0 24px rgba(187, 38, 73, 0.24);
+        }
+        html[data-theme="magenta-2023"] .brand-mark {
+            background: linear-gradient(135deg, #bb2649, #ff4d7e);
+            color: #ffffff;
+            border: 0;
+            clip-path: polygon(0 0, 100% 0, 100% 74%, 74% 100%, 0 100%);
+        }
+        html[data-theme="magenta-2023"] .command-center {
+            border: 1px solid rgba(255, 77, 126, 0.36);
+            background: rgba(27, 8, 16, 0.9);
+            box-shadow: 0 20px 50px rgba(187, 38, 73, 0.18);
+        }
+        html[data-theme="magenta-2023"] .command-head {
+            background: linear-gradient(90deg, rgba(187, 38, 73, 0.32), transparent);
+        }
+        html[data-theme="magenta-2023"] .filter-tab.active {
+            background: #bb2649;
+            color: #ffffff;
+            border-color: #ff4d7e;
+        }
+        html[data-theme="magenta-2023"] .grid {
+            grid-template-columns: repeat(auto-fill, minmax(264px, 1fr));
+            gap: 18px;
+        }
+        html[data-theme="magenta-2023"] .card {
+            background: linear-gradient(155deg, rgba(38, 10, 22, 0.96), rgba(20, 6, 12, 0.96));
+            border: 1px solid rgba(255, 77, 126, 0.32);
+            clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+        }
+        html[data-theme="magenta-2023"] .card::before {
+            height: 2px;
+            background: linear-gradient(90deg, #bb2649, #ff4d7e, #f4c095);
+        }
+        html[data-theme="magenta-2023"] .card::after {
+            content: "VM_" counter(tool-card, decimal-leading-zero);
+            right: 20px;
+            color: #ff7ea2;
+        }
+        html[data-theme="magenta-2023"] .card:hover {
+            transform: translateY(-5px);
+            border-color: #ff4d7e;
+            box-shadow: 0 20px 44px rgba(187, 38, 73, 0.34);
+        }
+        html[data-theme="magenta-2023"] .card-icon {
+            background: rgba(187, 38, 73, 0.22);
+            border-color: rgba(255, 77, 126, 0.42);
+        }
+
+        @media (max-width: 960px) {
+            html[data-theme="mocha-2025"] body {
+                display: flex;
+                flex-direction: column;
+                padding: 0;
+            }
+            html[data-theme="mocha-2025"] .topbar {
+                width: min(1200px, calc(100% - 48px));
+                margin-top: 18px;
+                margin-bottom: 0;
+            }
+            html[data-theme="mocha-2025"] .toolbar {
+                position: relative;
+                top: 0;
+                width: min(1200px, calc(100% - 48px));
+                margin: 20px auto 16px;
+            }
+            html[data-theme="mocha-2025"] .filter-tabs {
+                flex-direction: row;
+                overflow-x: auto;
+            }
+            html[data-theme="mocha-2025"] .container {
+                width: min(1200px, calc(100% - 48px));
+            }
+        }
+
+        @media (max-width: 820px) {
+            html[data-theme="cloud-2026"] .command-center {
+                grid-template-columns: 1fr;
+            }
+            html[data-theme="cloud-2026"] .filter-tabs {
+                padding: 10px 16px;
+                border-top: 1px solid #d2cec3;
+            }
+            html[data-theme="cloud-2026"] .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
         @media (prefers-reduced-motion: reduce) {
             *,
             *::before,
@@ -1123,10 +1915,11 @@
     <div class="scanlines" aria-hidden="true"></div>
 
     <nav class="topbar" aria-label="首页导航">
-        <a class="brand" href="./index.html" aria-label="返回开发资源工具箱首页">
-            <span class="brand-mark" aria-hidden="true">A_</span>
+        <a class="brand" href="./index.html" aria-label="返回 Yujian 遇见首页">
+            <span class="brand-mark" aria-hidden="true">YJ</span>
             <span class="brand-copy">
-                <strong>开发资源工具箱</strong>
+                <strong>Yujian 遇见</strong>
+                <span>开发资源 · 实用工具索引</span>
             </span>
         </a>
 
@@ -1144,7 +1937,32 @@
                     </svg>
                 </button>
                 <div class="theme-menu" id="themeMenu" role="menu" aria-label="选择界面主题">
-                    <div class="theme-menu-head"><span>界面主题</span><span>10 THEMES</span></div>
+                    <div class="theme-menu-head"><span>界面主题</span><span>15 THEMES</span></div>
+                    <button class="theme-option" type="button" role="menuitemradio" aria-checked="false" data-theme-option="aqua-2027" style="--swatch-a:#5cc8c5;--swatch-b:#0f8b94">
+                        <i class="theme-swatch" aria-hidden="true"></i>
+                        <span class="theme-option-copy"><strong>2027 水漾蓝</strong><small>AQUA SPLASH · 液态胶囊</small></span>
+                        <span class="theme-check" aria-hidden="true">✓</span>
+                    </button>
+                    <button class="theme-option" type="button" role="menuitemradio" aria-checked="false" data-theme-option="cloud-2026" style="--swatch-a:#f1efe9;--swatch-b:#23211e">
+                        <i class="theme-swatch" aria-hidden="true"></i>
+                        <span class="theme-option-copy"><strong>2026 云舞白</strong><small>CLOUD DANCER · 杂志双栏</small></span>
+                        <span class="theme-check" aria-hidden="true">✓</span>
+                    </button>
+                    <button class="theme-option" type="button" role="menuitemradio" aria-checked="false" data-theme-option="mocha-2025" style="--swatch-a:#a47864;--swatch-b:#d4a386">
+                        <i class="theme-swatch" aria-hidden="true"></i>
+                        <span class="theme-option-copy"><strong>2025 摩卡慕斯</strong><small>MOCHA MOUSSE · 侧栏工作台</small></span>
+                        <span class="theme-check" aria-hidden="true">✓</span>
+                    </button>
+                    <button class="theme-option" type="button" role="menuitemradio" aria-checked="false" data-theme-option="peach-2024" style="--swatch-a:#ffbe98;--swatch-b:#e06d50">
+                        <i class="theme-swatch" aria-hidden="true"></i>
+                        <span class="theme-option-copy"><strong>2024 柔和桃</strong><small>PEACH FUZZ · 硬边糖果</small></span>
+                        <span class="theme-check" aria-hidden="true">✓</span>
+                    </button>
+                    <button class="theme-option" type="button" role="menuitemradio" aria-checked="false" data-theme-option="magenta-2023" style="--swatch-a:#bb2649;--swatch-b:#ff4d7e">
+                        <i class="theme-swatch" aria-hidden="true"></i>
+                        <span class="theme-option-copy"><strong>2023 非凡洋红</strong><small>VIVA MAGENTA · 斜切棱角</small></span>
+                        <span class="theme-check" aria-hidden="true">✓</span>
+                    </button>
                     <button class="theme-option active" type="button" role="menuitemradio" aria-checked="true" data-theme-option="cyber" style="--swatch-a:#38e8ff;--swatch-b:#a3ff5e">
                         <i class="theme-swatch" aria-hidden="true"></i>
                         <span class="theme-option-copy"><strong>深空青</strong><small>CYBER TEAL</small></span>
@@ -1575,7 +2393,12 @@
             crimson: { label: '熔岩红', color: '#0c0303' },
             graphite: { label: '石墨灰', color: '#090b0d' },
             daylight: { label: '极昼白', color: '#eef3f1' },
-            ice: { label: '冰晶蓝', color: '#edf7fc' }
+            ice: { label: '冰晶蓝', color: '#edf7fc' },
+            'aqua-2027': { label: '2027 水漾蓝', color: '#eaf8f8' },
+            'cloud-2026': { label: '2026 云舞白', color: '#f1efe9' },
+            'mocha-2025': { label: '2025 摩卡慕斯', color: '#17110e' },
+            'peach-2024': { label: '2024 柔和桃', color: '#fff5ee' },
+            'magenta-2023': { label: '2023 非凡洋红', color: '#110509' }
         };
 
         let currentCat = 'all';
