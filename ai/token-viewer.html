@@ -1,0 +1,893 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token 词表查看器</title>
+<style>
+  :root{
+    --bg:#0f1115; --panel:#14181f; --panel2:#101318; --line:#242b36;
+    --fg:#e7eaf0; --dim:#8c95a4; --dim2:#5e6774;
+    --accent:#6ea8ff; --accent2:#63dcb0; --warn:#f0b45f;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--fg);
+    font:14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    display:flex; flex-direction:column; overflow:hidden;
+  }
+  header{
+    display:flex; align-items:center; gap:14px; padding:12px 18px;
+    border-bottom:1px solid var(--line); background:var(--panel); flex:0 0 auto;
+  }
+  header h1{font-size:15px; margin:0; font-weight:600; letter-spacing:.2px; white-space:nowrap}
+  header h1 span{color:var(--dim2); font-weight:400; margin-left:8px; font-size:12px}
+  .stat{color:var(--dim); font-size:12px; font-variant-numeric:tabular-nums; white-space:nowrap}
+  .stat b{color:var(--fg); font-weight:600}
+  .spacerflex{flex:1}
+  button, .btn{
+    background:#1c222c; color:var(--fg); border:1px solid var(--line); border-radius:7px;
+    padding:6px 11px; font-size:13px; cursor:pointer; font-family:inherit; white-space:nowrap;
+  }
+  button:hover,.btn:hover{background:#232b38; border-color:#33405a}
+  button:active{transform:translateY(1px)}
+  button.primary{background:#1d3557; border-color:#2b4d7d; color:#cfe0ff}
+  button.primary:hover{background:#24436d}
+  main{flex:1; min-height:0; display:grid; grid-template-columns:minmax(0,1fr) 350px}
+  .left{display:flex; flex-direction:column; min-width:0; min-height:0; border-right:1px solid var(--line)}
+  .toolbar{
+    display:flex; gap:8px; padding:10px 14px; align-items:center; flex-wrap:wrap;
+    border-bottom:1px solid var(--line); background:var(--panel2); flex:0 0 auto;
+  }
+  .search{position:relative; flex:1 1 200px; min-width:150px}
+  .search input{
+    width:100%; background:#0c0f14; border:1px solid var(--line); color:var(--fg);
+    border-radius:8px; padding:7px 30px 7px 11px; font-family:var(--mono); font-size:13px; outline:none;
+  }
+  .search input:focus{border-color:var(--accent); box-shadow:0 0 0 3px rgba(110,168,255,.12)}
+  .search .kbd{
+    position:absolute; right:8px; top:50%; transform:translateY(-50%);
+    color:var(--dim2); font-size:11px; font-family:var(--mono); pointer-events:none;
+  }
+  .chips{display:flex; gap:6px; flex-wrap:wrap; flex:0 1 auto; min-width:0}
+  .chip{
+    font-size:12px; padding:5px 9px; border-radius:999px; border:1px solid var(--line);
+    background:#12161d; color:var(--dim); cursor:pointer; user-select:none; white-space:nowrap;
+  }
+  .chip:hover{border-color:#33405a; color:var(--fg)}
+  .chip.on{background:#17263c; border-color:#2f5a92; color:#bcd8ff}
+  button.chip{font-family:inherit; line-height:1.4}
+  .tablehead{
+    display:grid; grid-template-columns:88px minmax(0,1fr) 64px 92px; gap:10px;
+    padding:7px 14px; font-size:11px; color:var(--dim2); text-transform:uppercase; letter-spacing:.08em;
+    border-bottom:1px solid var(--line); background:var(--panel2); flex:0 0 auto;
+  }
+  .list{position:relative; overflow-y:auto; overflow-x:hidden; flex:1; min-height:0}
+  .list::-webkit-scrollbar{width:11px}
+  .list::-webkit-scrollbar-thumb{background:#2a3341; border-radius:6px; border:3px solid var(--bg)}
+  .rows{position:absolute; left:0; right:0; top:0}
+  .row{
+    position:absolute; left:0; right:0; height:28px; display:grid;
+    grid-template-columns:88px minmax(0,1fr) 64px 92px; gap:10px; align-items:center;
+    padding:0 14px; border-bottom:1px solid #1a1f27; cursor:default; font-size:13px;
+  }
+  .row:hover{background:#171d26}
+  .row.sel{background:#1b2a3e; box-shadow:inset 2px 0 0 var(--accent)}
+  .row .id{color:var(--dim2); font-family:var(--mono); font-size:12px; text-align:right; font-variant-numeric:tabular-nums}
+  .row .tok{font-family:var(--mono); white-space:pre; overflow:hidden; text-overflow:ellipsis}
+  .row .tok i.m{font-style:normal; color:#5b6675}
+  .row .len{color:var(--dim2); font-family:var(--mono); font-size:11px; text-align:right}
+  .row .kind{font-size:11px; color:var(--dim2)}
+  .row .kind.sp{color:var(--warn)}
+  .empty{
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    color:var(--dim2); text-align:center; padding:30px; line-height:1.8; flex-direction:column; gap:6px;
+  }
+  .wtitle{font-size:15px; color:#9aa4b3}
+  .wsub{font-size:12.5px; color:var(--dim2)}
+  .wnote{font-size:12px; color:var(--dim2); margin-top:2px}
+  .cmds{display:flex; flex-direction:column; gap:8px; margin-top:14px; width:min(640px, 92%)}
+  .cmdrow{
+    display:flex; align-items:center; gap:10px; background:#0b0e13; border:1px solid var(--line);
+    border-radius:9px; padding:7px 9px;
+  }
+  .cmdrow .lbl{font-size:11px; color:var(--dim2); flex:0 0 auto; letter-spacing:.04em}
+  .cmdrow code{
+    flex:1; min-width:0; text-align:left; font-family:var(--mono); font-size:12.5px; color:#cfe0ff;
+    white-space:nowrap; overflow-x:auto; background:none; border:0; padding:0;
+  }
+  .mini{font-size:11px; padding:3px 8px; border-radius:6px; flex:0 0 auto}
+  .empty code{background:#0b0e13}
+  aside{position:relative; display:flex; flex-direction:column; min-height:0; background:var(--panel); overflow-y:auto}
+  aside::-webkit-scrollbar{width:10px}
+  aside::-webkit-scrollbar-thumb{background:#2a3341; border-radius:6px; border:3px solid var(--panel)}
+  .card{padding:14px 16px; border-bottom:1px solid var(--line)}
+  .card h2{
+    font-size:11px; text-transform:uppercase; letter-spacing:.09em; color:var(--dim2);
+    margin:0 0 10px; font-weight:600;
+  }
+  .bigtok{
+    font-family:var(--mono); font-size:17px; word-break:break-all; line-height:1.5;
+    background:#0b0e13; border:1px solid var(--line); border-radius:8px; padding:10px 11px;
+    min-height:44px; color:#eaf2ff;
+  }
+  .kv{display:grid; grid-template-columns:78px minmax(0,1fr); gap:6px 10px; font-size:12.5px}
+  .kv dt{color:var(--dim2)}
+  .kv dd{margin:0; font-family:var(--mono); word-break:break-all}
+  .hex{
+    font-family:var(--mono); font-size:12px; color:var(--accent2); background:#0b0e13;
+    border:1px solid var(--line); border-radius:8px; padding:9px 10px; word-break:break-all; line-height:1.7;
+  }
+  .hint{color:var(--dim2); font-size:12px; line-height:1.6}
+  .hint code{background:#0b0e13; padding:1px 5px; border-radius:4px; border:1px solid var(--line); font-size:11.5px}
+  .btns{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px}
+  .drop{
+    position:fixed; inset:0; background:rgba(10,14,20,.86); backdrop-filter:blur(3px);
+    display:none; align-items:center; justify-content:center; z-index:50;
+  }
+  .drop.on{display:flex}
+  .drop .box{
+    border:2px dashed #3a5580; border-radius:18px; padding:54px 70px; text-align:center;
+    color:#cfe0ff; font-size:16px; background:rgba(23,38,60,.5);
+  }
+  .toast{
+    position:fixed; left:50%; bottom:26px; transform:translateX(-50%) translateY(10px);
+    background:#1d2633; border:1px solid #33405a; color:var(--fg); padding:9px 16px; border-radius:9px;
+    font-size:13px; opacity:0; pointer-events:none; transition:.18s; z-index:60; max-width:70vw;
+  }
+  .toast.on{opacity:1; transform:translateX(-50%) translateY(0)}
+  .err{color:#ff9b9b}
+  .sheet-close{display:none}
+  aside.idle .card{opacity:.45}
+  aside.idle .btns{pointer-events:none}
+  @media (max-width: 860px){
+    header{flex-wrap:wrap; gap:8px 10px; padding:10px 14px}
+    header h1 span{display:none}
+    .stat{font-size:11px; order:5; flex:1 0 100%}
+    .search{flex:1 1 100%}
+    main{grid-template-columns:minmax(0,1fr)}
+    aside{display:none}
+    aside.mobile{
+      display:flex; position:fixed; inset:auto 0 0 0; height:56vh; border-top:1px solid var(--line);
+      z-index:30; box-shadow:0 -14px 30px rgba(0,0,0,.55); background:var(--panel);
+    }
+    aside.mobile .sheet-close{
+      display:block; position:absolute; top:8px; right:10px; z-index:2;
+      background:#1c222c; border:1px solid var(--line); color:var(--dim); border-radius:7px; padding:3px 9px;
+    }
+    .cmds{width:100%}
+    .cmdrow code{white-space:pre-wrap; word-break:break-all; font-size:11.5px}
+    .cmdrow .lbl{display:none}
+    .tablehead, .row{grid-template-columns:54px minmax(0,1fr) 52px; gap:8px; padding:0 10px}
+    .tablehead > div:last-child, .row .kind{display:none}
+    .row .id{font-size:11px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Token 词表查看器<span>本地解析，不上传</span></h1>
+  <div class="stat" id="stat">尚未加载文件</div>
+  <div class="spacerflex"></div>
+  <button id="btnFile" class="primary">打开文件…</button>
+  <input type="file" id="fileInput" multiple accept=".json,.txt,.model,.safetensors" hidden>
+</header>
+
+<main>
+  <section class="left">
+    <div class="toolbar">
+      <div class="search">
+        <input id="q" type="text" placeholder="搜索 token 或 id…  /  聚焦" spellcheck="false" autocomplete="off">
+        <span class="kbd">/</span>
+      </div>
+      <div class="chips">
+        <div class="chip" id="chipRegex" title="用正则表达式匹配">正则</div>
+        <div class="chip" id="chipId" title="按 token id 精确匹配">按 ID</div>
+        <div class="chip on" id="chipDecode" title="把 GPT-2 byte-level 编码（Ġ Ċ）还原成真实字符">还原字节编码</div>
+        <div class="chip" id="chipSpecial" title="只看 &lt;|endoftext|&gt; [PAD] 这类">特殊</div>
+        <div class="chip" id="chipNonAscii" title="排除纯 ASCII token">非 ASCII</div>
+        <div class="chip" id="chipCJK" title="只显示包含中日韩字符的 token">含中文</div>
+        <button id="btnExport" class="chip" title="把当前筛选结果导出为 CSV">导出</button>
+      </div>
+    </div>
+
+    <div class="tablehead">
+      <div style="text-align:right">ID</div>
+      <div>Token</div>
+      <div style="text-align:right">长度</div>
+      <div>类型</div>
+    </div>
+
+    <div class="list" id="list">
+      <div class="rows" id="rows"></div>
+      <div class="empty" id="welcome">
+        <div class="wtitle">把 tokenizer 文件拖进来</div>
+        <div class="wsub">tokenizer.json / vocab.json / vocab.txt，或 .safetensors（只看 vocab_size）</div>
+        <div class="cmds">
+          <div class="cmdrow">
+            <span class="lbl">安装</span>
+            <code>python3 -m pip install -U huggingface_hub</code>
+            <button class="mini" data-copy>复制</button>
+          </div>
+          <div class="cmdrow">
+            <span class="lbl">下载</span>
+            <code>hf download gpt2 tokenizer.json --local-dir .</code>
+            <button class="mini" data-copy>复制</button>
+          </div>
+        </div>
+        <div class="wnote">把 <code>gpt2</code> 换成任意模型 ID，例如 <code>Qwen/Qwen3-8B</code></div>
+      </div>
+      <div class="empty" id="empty" style="display:none">
+        <div class="wtitle">没有匹配的 token</div>
+        <div class="wsub">试试关掉筛选条件，或换个关键词 / 正则</div>
+      </div>
+    </div>
+  </section>
+
+  <aside id="detail">
+    <button id="btnCloseSheet" class="sheet-close" aria-label="关闭">×</button>
+    <div class="card">
+      <h2>选中 Token</h2>
+      <div class="bigtok" id="dTok">—</div>
+      <dl class="kv" id="dKv" style="margin-top:12px"></dl>
+      <div class="btns">
+        <button id="btnCopyTok">复制原文</button>
+        <button id="btnCopyId">复制 ID</button>
+        <button id="btnCopyJson">复制 JSON</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>UTF-8 字节</h2>
+      <div class="hex" id="dHex">—</div>
+      <div class="hint" id="dTextHint" style="margin-top:8px"></div>
+    </div>
+
+    <div class="card" id="metaCard" style="display:none">
+      <h2>文件信息</h2>
+      <dl class="kv" id="metaKv"></dl>
+    </div>
+
+    <div class="card">
+      <h2>说明</h2>
+      <div class="hint">
+        词表来自 tokenizer 文件；权重里只有 <code>[vocab_size, d_model]</code> 的行，<b>不含 token 字符串</b>。<br><br>
+        拖入 <code>.safetensors</code> 时只读文件头 8 字节 + JSON header，用来确认 <code>vocab_size</code>。
+      </div>
+    </div>
+  </aside>
+</main>
+
+<div class="drop" id="drop"><div class="box">松开以加载<br><span style="font-size:13px;color:#8ea3c4">tokenizer.json / vocab.json / merges.txt / *.safetensors</span></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+
+/*PURE_START*/
+const GPT2_BYTE_TO_CHAR = (() => {
+  const bs = [];
+  for (let i = 33; i <= 126; i++) bs.push(i);
+  for (let i = 161; i <= 172; i++) bs.push(i);
+  for (let i = 174; i <= 255; i++) bs.push(i);
+  const cs = bs.slice();
+  let n = 0;
+  for (let b = 0; b < 256; b++) { if (!bs.includes(b)) { bs.push(b); cs.push(256 + n); n++; } }
+  const m = new Map();
+  for (let i = 0; i < bs.length; i++) m.set(String.fromCodePoint(cs[i]), bs[i]);
+  return m;
+})();
+
+const TD = new TextDecoder('utf-8', { fatal: false });
+
+function gpt2DecodeToBytes(tok) {
+  const out = new Uint8Array(tok.length * 2);
+  let i = 0;
+  for (const ch of tok) {
+    const b = GPT2_BYTE_TO_CHAR.get(ch);
+    if (b === undefined) return null;
+    out[i++] = b;
+  }
+  return out.subarray(0, i);
+}
+
+function looksByteLevel(tok) {
+  return /[\u0120\u010A\u0109]/.test(tok); // Ġ Ċ ĉ
+}
+
+function looksSPM(tok) {
+  return tok.includes('\u2581'); // ▁
+}
+
+function looksSpecial(tok) {
+  return /^<[^<>]{1,64}>$/.test(tok) || /^\[[^\[\]]{1,48}\]$/.test(tok) || /^<0x[0-9A-Fa-f]{2}>$/.test(tok);
+}
+
+function hasCJK(tok) {
+  return /[\u3000-\u303f\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\u3040-\u30ff\uac00-\ud7af]/.test(tok);
+}
+
+function escapeVisible(s) {
+  let out = '';
+  for (const ch of s) {
+    const c = ch.codePointAt(0);
+    if (ch === ' ') out += '\u00b7';
+    else if (ch === '\n') out += '\u23ce';
+    else if (ch === '\r') out += '\u240d';
+    else if (ch === '\t') out += '\u21e5';
+    else if (c < 0x20 || c === 0x7f) out += '\\x' + c.toString(16).padStart(2, '0');
+    else out += ch;
+  }
+  return out;
+}
+
+function escapeQuoted(s) {
+  const j = JSON.stringify(s);
+  return j.slice(1, -1);
+}
+
+function entriesFromMap(map) {
+  const out = [];
+  for (const k of Object.keys(map)) {
+    const id = map[k];
+    if (typeof id !== 'number') continue;
+    out.push({ id, tok: k });
+  }
+  out.sort((a, b) => a.id - b.id);
+  return out;
+}
+
+function dedupeById(entries) {
+  const m = new Map();
+  for (const e of entries) m.set(e.id, e);
+  return Array.from(m.values()).sort((a, b) => a.id - b.id);
+}
+
+function parseTokenizerJSON(o) {
+  const meta = [];
+  let entries = [];
+  const model = o.model || {};
+  const v = model.vocab;
+
+  if (Array.isArray(v) && v.length && Array.isArray(v[0])) {
+    v.forEach((pair, i) => entries.push({ id: i, tok: String(pair[0]) }));
+    meta.push(['类型', 'Unigram / SPM']);
+  } else if (v && typeof v === 'object') {
+    for (const k of Object.keys(v)) {
+      if (typeof v[k] === 'number') entries.push({ id: v[k], tok: k });
+    }
+    meta.push(['类型', model.type ? String(model.type) : 'BPE']);
+  } else if (typeof v === 'string') {
+    // 少数实现把 vocab 序列化成 JSON 字符串
+    const inner = JSON.parse(v);
+    for (const k of Object.keys(inner)) entries.push({ id: inner[k], tok: k });
+    meta.push(['类型', model.type ? String(model.type) : 'BPE']);
+  }
+
+  let added = 0;
+  if (Array.isArray(o.added_tokens)) {
+    for (const t of o.added_tokens) {
+      if (t && typeof t.id === 'number' && typeof t.content === 'string') {
+        entries.push({ id: t.id, tok: t.content, added: true });
+        added++;
+      }
+    }
+  }
+
+  entries = dedupeById(entries);
+  if (!entries.length) return null;
+
+  if (Array.isArray(model.merges)) meta.push(['merges', String(model.merges.length)]);
+  if (added) meta.push(['added_tokens', String(added)]);
+  if (o.pre_tokenizer && o.pre_tokenizer.type) meta.push(['pre_tokenizer', String(o.pre_tokenizer.type)]);
+  if (model.byte_fallback) meta.push(['byte_fallback', 'true']);
+  if (model.unk_id !== undefined) meta.push(['unk_id', String(model.unk_id)]);
+
+  return { kind: 'tokenizer.json', entries, meta };
+}
+
+function parseTextVocab(text) {
+  const entries = [];
+  for (const line of text.split(/\r?\n/)) {
+    if (!line) continue;
+    let tok = line;
+    const tab = line.indexOf('\t');
+    if (tab >= 0) tok = line.slice(0, tab);
+    else {
+      const m = /^(.*?)\s+(-?\d+(?:\.\d+)?)\s*$/.exec(line);
+      if (m) tok = m[1];
+    }
+    if (tok === '') continue;
+    entries.push({ id: entries.length, tok });
+  }
+  return entries;
+}
+
+function buildFromText(text, filename) {
+  let data;
+  try {
+    data = JSON.parse(text);
+  } catch (e) {
+    // 不是 JSON：按 vocab.txt / *.vocab 的"一行一个 token"处理
+    const plain = parseTextVocab(text);
+    if (plain.length >= 5) {
+      return { kind: 'vocab.txt', entries: plain, meta: [['类型', '逐行词表'], ['行数', String(plain.length)]] };
+    }
+    throw new Error('不是合法 JSON：' + e.message);
+  }
+
+  if (data && typeof data === 'object' && !Array.isArray(data) && (data.model || data.vocab || data.added_tokens)) {
+    const r = parseTokenizerJSON(data);
+    if (r) return r;
+  }
+
+  if (Array.isArray(data) && data.length && Array.isArray(data[0])) {
+    const entries = data.map((p, i) => ({ id: i, tok: String(p[0]) }));
+    return { kind: 'unigram-vocab', entries, meta: [['类型', 'Unigram / SPM']] };
+  }
+
+  if (data && typeof data === 'object' && !Array.isArray(data)) {
+    const keys = Object.keys(data);
+    if (keys.length && keys.every((k) => typeof data[k] === 'number')) {
+      return { kind: 'vocab.json', entries: entriesFromMap(data), meta: [['类型', 'BPE vocab']] };
+    }
+  }
+
+  throw new Error('认不出的 JSON 结构（需要 tokenizer.json / vocab.json）');
+}
+
+function inferVocabSize(header) {
+  const all = [];
+  for (const k of Object.keys(header)) {
+    const v = header[k];
+    if (!v || !Array.isArray(v.shape) || v.shape.length !== 2) continue;
+    all.push({ key: k, shape: v.shape });
+  }
+  // 先找名字像 embedding / lm_head 的，找不到再退回"最大的 2 维权重"
+  const named = all.filter((c) => /(embed|wte|wpe|word|lm_head|output|tok)/i.test(c.key));
+  const list = named.length ? named : all;
+  return list.slice().sort((a, b) => b.shape[0] - a.shape[0]);
+}
+/*PURE_END*/
+
+// ---------------------------------------------------------------- state
+const ROW = 28;
+const OVERSCAN = 8;
+const state = {
+  entries: [],
+  filtered: [],
+  sel: -1,
+  kind: '',
+  meta: [],
+  decode: true,
+  regex: false,
+  byId: false,
+  onlySpecial: false,
+  onlyNonAscii: false,
+  onlyCJK: false,
+  re: null,
+  decodeCache: new Map(),
+  loaded: false,
+};
+
+const listEl = $('#list');
+const rowsEl = $('#rows');
+
+function toast(msg, ms = 1800) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('on');
+  clearTimeout(t._h);
+  t._h = setTimeout(() => t.classList.remove('on'), ms);
+}
+
+function fmt(n) { return n.toLocaleString('en-US'); }
+
+function displayText(e) {
+  if (!state.decode) return escapeVisible(e.tok);
+  if (state.decodeCache.has(e.id)) return state.decodeCache.get(e.id);
+  let out = null;
+  if (looksByteLevel(e.tok)) {
+    const bytes = gpt2DecodeToBytes(e.tok);
+    if (bytes) out = escapeVisible(TD.decode(bytes));
+  } else if (looksSPM(e.tok)) {
+    out = escapeVisible(e.tok.replace(/\u2581/g, ' '));
+  }
+  if (out === null) out = escapeVisible(e.tok);
+  state.decodeCache.set(e.id, out);
+  return out;
+}
+
+const TE = new TextEncoder();
+function byteLen(e) {
+  return TE.encode(e.tok).length;
+}
+
+// ---------------------------------------------------------------- filtering
+function matches(e, q) {
+  if (state.onlySpecial && !looksSpecial(e.tok)) return false;
+  if (state.onlyNonAscii && /^[\x00-\x7F]*$/.test(e.tok)) return false;
+  if (state.onlyCJK && !hasCJK(e.tok)) return false;
+  if (!q) return true;
+
+  if (state.byId) return String(e.id) === q || String(e.id).includes(q);
+
+  if (state.re) {
+    state.re.lastIndex = 0;
+    return state.re.test(e.tok) || state.re.test(displayText(e));
+  }
+
+  const lc = e.lc || (e.lc = e.tok.toLowerCase());
+  if (lc.includes(q)) return true;
+  if (String(e.id) === q) return true;
+  // 纯 ASCII 查询不需要再比对还原后的文本（Ġthe 本身就含 the）
+  if (state.decode && (q.includes(' ') || /[^\x00-\x7F]/.test(q))) {
+    if (displayText(e).toLowerCase().includes(q)) return true;
+  }
+  return false;
+}
+
+function applyFilter(resetScroll = true) {
+  const raw = $('#q').value;
+  const q = raw.toLowerCase();
+
+  if (state.regex && raw) {
+    try {
+      state.re = new RegExp(raw, 'i');
+      $('#q').style.borderColor = '';
+    } catch (err) {
+      state.re = null;
+      $('#q').style.borderColor = '#a34a4a';
+      return;
+    }
+  } else {
+    state.re = null;
+  }
+
+  const out = [];
+  const arr = state.entries;
+  for (let i = 0; i < arr.length; i++) {
+    if (matches(arr[i], q)) out.push(i);
+  }
+  state.filtered = out;
+  if (resetScroll) listEl.scrollTop = 0;
+  renderList();
+  renderStat();
+}
+
+function renderStat() {
+  const el = $('#stat');
+  if (!state.loaded) { el.textContent = '尚未加载文件'; return; }
+  const n = state.entries.length;
+  if (!n) { el.innerHTML = '<b>0</b> 个 token'; return; }
+  let lo = Infinity, hi = -Infinity;
+  for (let i = 0; i < n; i++) {
+    const id = state.entries[i].id;
+    if (id < lo) lo = id;
+    if (id > hi) hi = id;
+  }
+  let s = `<b>${fmt(n)}</b> 个 token · id ${lo}–${hi}`;
+  if (state.filtered.length !== n) s += ` · 命中 <b>${fmt(state.filtered.length)}</b>`;
+  el.innerHTML = s;
+}
+
+// ---------------------------------------------------------------- virtual list
+let rafPending = false;
+
+function renderList() {
+  if (rafPending) return;
+  rafPending = true;
+  requestAnimationFrame(() => {
+    rafPending = false;
+    paint();
+  });
+}
+
+function paint() {
+  const total = state.filtered.length;
+  const h = listEl.clientHeight || 400;
+  const st = listEl.scrollTop;
+  const start = Math.max(0, Math.floor(st / ROW) - OVERSCAN);
+  const end = Math.min(total, Math.ceil((st + h) / ROW) + OVERSCAN);
+
+  $('#empty').style.display = (state.loaded && total === 0) ? 'flex' : 'none';
+  if (total === 0) {
+    rowsEl.innerHTML = '';
+    rowsEl.style.height = '0px';
+    return;
+  }
+
+  rowsEl.style.height = total * ROW + 'px';
+
+  let html = '';
+  for (let i = start; i < end; i++) {
+    const e = state.entries[state.filtered[i]];
+    const cls = 'row' + (i === state.sel ? ' sel' : '');
+    const kind = looksSpecial(e.tok) ? '特殊' : (hasCJK(e.tok) ? '中文' : (e.added ? 'added' : ''));
+    html += `<div class="${cls}" data-i="${i}" style="top:${i * ROW}px">` +
+      `<div class="id">${e.id}</div>` +
+      `<div class="tok">${markMarkers(escapeHtml(displayText(e)))}</div>` +
+      `<div class="len">${byteLen(e)}B</div>` +
+      `<div class="kind${kind === '特殊' ? ' sp' : ''}">${kind}</div>` +
+      `</div>`;
+  }
+  rowsEl.innerHTML = html;
+}
+
+function markMarkers(escaped) {
+  return escaped.replace(/[\u00b7\u23ce\u240d\u21e5]/g, (c) => '<i class="m">' + c + '</i>');
+}
+
+function escapeHtml(s) {
+  return s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function ensureVisible(i) {
+  const top = i * ROW;
+  const bot = top + ROW;
+  const vh = listEl.clientHeight;
+  if (top < listEl.scrollTop) listEl.scrollTop = top;
+  else if (bot > listEl.scrollTop + vh) listEl.scrollTop = bot - vh;
+}
+
+function selectIndex(i, scroll = true) {
+  if (i < 0 || i >= state.filtered.length) return;
+  state.sel = i;
+  if (scroll) ensureVisible(i);
+  paint();
+  showDetail(state.entries[state.filtered[i]]);
+  if (window.innerWidth <= 860) $('#detail').classList.add('mobile');
+}
+
+// ---------------------------------------------------------------- detail
+let current = null;
+
+function showDetail(e) {
+  current = e;
+  $('#detail').classList.remove('idle');
+  $('#dTok').textContent = displayText(e) || ' ';
+  const bytes = TE.encode(e.tok);
+  const decodable = looksByteLevel(e.tok) ? gpt2DecodeToBytes(e.tok) : null;
+  const decodedBytes = decodable || bytes;
+  const text = TD.decode(decodedBytes);
+
+  $('#dKv').innerHTML = [
+    ['id', e.id],
+    ['字节数', bytes.length],
+    ['字符数', [...e.tok].length],
+    ['原始', '"' + escapeQuoted(e.tok) + '"'],
+    ['类型', looksSpecial(e.tok) ? '特殊/控制' : (e.added ? 'added_token' : '普通')],
+    ['编码', looksByteLevel(e.tok) ? 'GPT-2 byte-level' : (looksSPM(e.tok) ? 'SentencePiece ▁' : '—')],
+  ].map(([k, v]) => `<dt>${k}</dt><dd>${escapeHtml(String(v))}</dd>`).join('');
+
+  $('#dHex').textContent = Array.from(decodedBytes).map((b) => b.toString(16).padStart(2, '0')).join(' ') || '—';
+  $('#dTextHint').innerHTML = decodable
+    ? '按 byte-level 还原后解码：<code>' + escapeHtml(escapeQuoted(text)) + '</code>'
+    : (looksSPM(e.tok) ? '▁ 代表词首空格' : 'UTF-8 解码：<code>' + escapeHtml(escapeQuoted(text)) + '</code>');
+}
+
+function showMeta(kind, meta) {
+  state.kind = kind;
+  state.meta = meta || [];
+  const card = $('#metaCard');
+  if (!state.meta.length) { card.style.display = 'none'; return; }
+  card.style.display = '';
+  const rows = [['来源', kind], ...state.meta].filter((r, i, a) => !(i > 0 && String(r[1]) === String(a[0][1]) && r[0] === '文件'));
+  $('#metaKv').innerHTML = rows
+    .map(([k, v]) => `<dt>${escapeHtml(k)}</dt><dd>${escapeHtml(String(v))}</dd>`).join('');
+}
+
+// ---------------------------------------------------------------- loading
+function loadEntries(kind, entries, meta) {
+  state.entries = entries;
+  state.decodeCache.clear();
+  state.sel = -1;
+  state.loaded = true;
+  $('#welcome').style.display = 'none';
+  current = null;
+  showMeta(kind, meta);
+  applyFilter();
+  if (entries.length) selectIndex(0, false);
+  toast(`已加载 ${fmt(entries.length)} 个 token`);
+}
+
+async function handleFile(file) {
+  const name = file.name || '';
+  if (file.size === 0) throw new Error('文件是空的（0 字节），可能是符号链接或没下完');
+  if (/\.(safetensors|bin|gguf|pt|pth)$/i.test(name)) {
+    await handleWeights(file);
+    return;
+  }
+  if (/merges\.txt$/i.test(name)) {
+    const txt = await file.text();
+    const n = txt.split('\n').filter((l) => l.trim() && !l.startsWith('#')).length;
+    showMeta('merges.txt', [['合并规则', fmt(n)]]);
+    toast('merges.txt 只用于编码，不含词表；请再拖入 tokenizer.json');
+    return;
+  }
+  const text = await file.text();
+  if (text.length > 200 * 1024 * 1024) throw new Error('文件过大');
+  const r = buildFromText(text, name);
+  const meta = [...(r.meta || [])];
+  if (name) meta.unshift(['文件', name]);
+  loadEntries(r.kind, r.entries, meta);
+}
+
+async function handleWeights(file) {
+  const head = new Uint8Array(await file.slice(0, 8).arrayBuffer());
+  if (head.length < 8) throw new Error('文件太小');
+  const len = Number(new DataView(head.buffer).getBigUint64(0, true));
+  if (!len || len > 200 * 1024 * 1024) throw new Error('不是 safetensors（header 长度异常）');
+  const buf = new Uint8Array(await file.slice(8, 8 + len).arrayBuffer());
+  const header = JSON.parse(new TextDecoder().decode(buf));
+  const cands = inferVocabSize(header);
+  if (!cands.length) throw new Error('header 里没找到 2 维的 embedding 权重');
+  const top = cands.slice(0, 4);
+  showMeta('safetensors 权重', [
+    ['文件', file.name],
+    ['推断 vocab_size', fmt(top[0].shape[0])],
+    ['d_model', fmt(top[0].shape[1])],
+    ...top.map((c) => [c.key, `[${c.shape.join(', ')}]`]),
+  ]);
+  toast(`权重推断词表大小：${fmt(top[0].shape[0])}（权重里没有 token 字符串，拖入 tokenizer.json 才能看词表）`, 5200);
+  $('#metaCard').scrollIntoView({ block: 'nearest' });
+}
+
+async function handleFiles(files) {
+  const arr = Array.from(files);
+  // tokenizer.json 优先
+  arr.sort((a, b) => (/tokenizer\.json$/i.test(b.name) ? 1 : 0) - (/tokenizer\.json$/i.test(a.name) ? 1 : 0));
+  let ok = 0;
+  for (const f of arr) {
+    try {
+      await handleFile(f);
+      ok++;
+      if (/\.json$/i.test(f.name) && !/merges/i.test(f.name)) break;
+    } catch (err) {
+      toast('加载 ' + f.name + ' 失败：' + err.message, 4000);
+    }
+  }
+  if (!ok) toast('没有成功加载任何文件', 3000);
+}
+
+// ---------------------------------------------------------------- events
+$('#btnFile').onclick = () => $('#fileInput').click();
+$('#fileInput').onchange = (ev) => { handleFiles(ev.target.files); ev.target.value = ''; };
+
+let dragDepth = 0;
+window.addEventListener('dragenter', (e) => {
+  e.preventDefault();
+  dragDepth++;
+  $('#drop').classList.add('on');
+});
+window.addEventListener('dragover', (e) => { e.preventDefault(); });
+window.addEventListener('dragleave', (e) => {
+  e.preventDefault();
+  if (--dragDepth <= 0) { dragDepth = 0; $('#drop').classList.remove('on'); }
+});
+window.addEventListener('drop', (e) => {
+  e.preventDefault();
+  dragDepth = 0;
+  $('#drop').classList.remove('on');
+  if (e.dataTransfer && e.dataTransfer.files.length) {
+    handleFiles(e.dataTransfer.files);
+  } else {
+    toast('没拿到文件 —— 可能拖的是快捷方式/文件夹，请用右上角「打开文件…」', 4000);
+  }
+});
+
+listEl.addEventListener('scroll', renderList, { passive: true });
+window.addEventListener('resize', renderList);
+
+rowsEl.addEventListener('click', (e) => {
+  const row = e.target.closest('.row');
+  if (!row) return;
+  selectIndex(+row.dataset.i, false);
+});
+rowsEl.addEventListener('dblclick', (e) => {
+  const row = e.target.closest('.row');
+  if (!row) return;
+  const e2 = state.entries[state.filtered[+row.dataset.i]];
+  copy(e2.tok);
+  toast('已复制 token 原文');
+});
+
+let tq = null;
+$('#q').addEventListener('input', () => {
+  clearTimeout(tq);
+  tq = setTimeout(() => applyFilter(true), 70);
+});
+
+function toggleChip(id, key) {
+  const el = $(id);
+  el.onclick = () => {
+    state[key] = !state[key];
+    el.classList.toggle('on', state[key]);
+    applyFilter(true);
+  };
+}
+toggleChip('#chipRegex', 'regex');
+toggleChip('#chipId', 'byId');
+toggleChip('#chipDecode', 'decode');
+toggleChip('#chipSpecial', 'onlySpecial');
+toggleChip('#chipNonAscii', 'onlyNonAscii');
+toggleChip('#chipCJK', 'onlyCJK');
+
+$('#chipDecode').classList.toggle('on', true);
+
+document.addEventListener('keydown', (e) => {
+  const inInput = e.target.tagName === 'INPUT';
+  if (e.key === '/' && !inInput) {
+    e.preventDefault();
+    $('#q').focus();
+    $('#q').select();
+    return;
+  }
+  if (e.key === 'Escape') {
+    if (inInput && $('#q').value) { $('#q').value = ''; applyFilter(true); }
+    else if (inInput) $('#q').blur();
+    return;
+  }
+  if (inInput) return;
+  if (e.key === 'ArrowDown') { e.preventDefault(); selectIndex(Math.min(state.sel + 1, state.filtered.length - 1)); }
+  if (e.key === 'ArrowUp') { e.preventDefault(); selectIndex(Math.max(state.sel - 1, 0)); }
+});
+
+function copy(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+  } else fallbackCopy(text);
+}
+function fallbackCopy(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); } catch (e) {}
+  ta.remove();
+}
+
+$('#welcome').addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-copy]');
+  if (!btn) return;
+  const code = btn.parentElement.querySelector('code');
+  if (!code) return;
+  copy(code.textContent);
+  toast('已复制命令');
+});
+
+$('#btnCloseSheet').onclick = () => $('#detail').classList.remove('mobile');
+
+$('#btnCopyTok').onclick = () => { if (current) { copy(current.tok); toast('已复制原文'); } };
+$('#btnCopyId').onclick = () => { if (current) { copy(String(current.id)); toast('已复制 ID'); } };
+$('#btnCopyJson').onclick = () => {
+  if (!current) return;
+  copy(JSON.stringify({ id: current.id, token: current.tok }));
+  toast('已复制 JSON');
+};
+
+$('#btnExport').onclick = () => {
+  if (!state.filtered.length) { toast('没有可导出的内容'); return; }
+  const lines = ['id,token,bytes'];
+  for (const i of state.filtered) {
+    const e = state.entries[i];
+    lines.push(`${e.id},"${e.tok.replace(/"/g, '""')}",${byteLen(e)}`);
+  }
+  const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'tokens.csv';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+};
+
+// 首屏
+$('#detail').classList.add('idle');
+renderStat();
+paint();
+</script>
+</body>
+</html>
