@@ -99,6 +99,15 @@
     white-space:nowrap; overflow-x:auto; background:none; border:0; padding:0;
   }
   .mini{font-size:11px; padding:3px 8px; border-radius:6px; flex:0 0 auto}
+  .samples{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:20px; max-width:820px}
+  .samples .slabel{flex:0 0 100%; font-size:11px; color:var(--dim2); letter-spacing:.06em; margin-bottom:2px}
+  .sbtn{
+    display:flex; flex-direction:column; align-items:flex-start; gap:1px; padding:7px 12px;
+    background:#12161d; border:1px solid var(--line); border-radius:10px; cursor:pointer; color:var(--fg);
+  }
+  .sbtn:hover{border-color:#33405a; background:#171d26}
+  .sbtn b{font-size:12.5px; font-weight:600}
+  .sbtn span{font-size:10.5px; color:var(--dim2); font-variant-numeric:tabular-nums}
   .empty code{background:#0b0e13}
   aside{position:relative; display:flex; flex-direction:column; min-height:0; background:var(--panel); overflow-y:auto}
   aside::-webkit-scrollbar{width:10px}
@@ -219,6 +228,7 @@
           </div>
         </div>
         <div class="wnote">把 <code>gpt2</code> 换成任意模型 ID，例如 <code>Qwen/Qwen3-8B</code></div>
+        <div class="samples" id="samples"></div>
       </div>
       <div class="empty" id="empty" style="display:none">
         <div class="wtitle">没有匹配的 token</div>
@@ -282,6 +292,11 @@ const GPT2_BYTE_TO_CHAR = (() => {
 })();
 
 const TD = new TextDecoder('utf-8', { fatal: false });
+const TD_STRICT = new TextDecoder('utf-8', { fatal: true });
+
+function decodeStrict(bytes) {
+  try { return TD_STRICT.decode(bytes); } catch (e) { return null; }
+}
 
 function gpt2DecodeToBytes(tok) {
   const out = new Uint8Array(tok.length * 2);
@@ -296,6 +311,18 @@ function gpt2DecodeToBytes(tok) {
 
 function looksByteLevel(tok) {
   return /[\u0120\u010A\u0109]/.test(tok); // Ġ Ċ ĉ
+}
+
+function detectByteLevel(entries) {
+  const n = entries.length;
+  if (!n) return false;
+  const step = Math.max(1, Math.floor(n / 3000));
+  let ok = 0, seen = 0;
+  for (let i = 0; i < n && seen < 3000; i += step) {
+    seen++;
+    if (entries[i].tok && gpt2DecodeToBytes(entries[i].tok)) ok++;
+  }
+  return seen > 0 && ok / seen > 0.5;
 }
 
 function looksSPM(tok) {
@@ -470,6 +497,8 @@ const state = {
   onlyCJK: false,
   re: null,
   decodeCache: new Map(),
+  byteLevel: false,
+  selId: null,
   loaded: false,
 };
 
@@ -486,19 +515,27 @@ function toast(msg, ms = 1800) {
 
 function fmt(n) { return n.toLocaleString('en-US'); }
 
+// 还原成真实字符（不做可见化转义），供显示和搜索共用
+function decodedText(e) {
+  const key = 'd' + e.id;
+  if (state.decodeCache.has(key)) return state.decodeCache.get(key);
+  let out = e.tok;
+  if (state.byteLevel) {
+    const bytes = gpt2DecodeToBytes(e.tok);
+    if (bytes) {
+      const t = decodeStrict(bytes);
+      // 半个汉字这类不完整字节序列，保留原始 token，避免出现 �
+      if (t !== null) out = t;
+    }
+  }
+  if (out === e.tok && looksSPM(e.tok)) out = e.tok.replace(/\u2581/g, ' ');
+  state.decodeCache.set(key, out);
+  return out;
+}
+
 function displayText(e) {
   if (!state.decode) return escapeVisible(e.tok);
-  if (state.decodeCache.has(e.id)) return state.decodeCache.get(e.id);
-  let out = null;
-  if (looksByteLevel(e.tok)) {
-    const bytes = gpt2DecodeToBytes(e.tok);
-    if (bytes) out = escapeVisible(TD.decode(bytes));
-  } else if (looksSPM(e.tok)) {
-    out = escapeVisible(e.tok.replace(/\u2581/g, ' '));
-  }
-  if (out === null) out = escapeVisible(e.tok);
-  state.decodeCache.set(e.id, out);
-  return out;
+  return escapeVisible(decodedText(e));
 }
 
 const TE = new TextEncoder();
@@ -508,9 +545,10 @@ function byteLen(e) {
 
 // ---------------------------------------------------------------- filtering
 function matches(e, q) {
+  const dt = state.decode ? decodedText(e) : null;
   if (state.onlySpecial && !looksSpecial(e.tok)) return false;
-  if (state.onlyNonAscii && /^[\x00-\x7F]*$/.test(e.tok)) return false;
-  if (state.onlyCJK && !hasCJK(e.tok)) return false;
+  if (state.onlyNonAscii && /^[\x00-\x7F]*$/.test(dt === null ? e.tok : dt)) return false;
+  if (state.onlyCJK && !hasCJK(dt === null ? e.tok : dt)) return false;
   if (!q) return true;
 
   if (state.byId) return String(e.id) === q || String(e.id).includes(q);
@@ -523,9 +561,9 @@ function matches(e, q) {
   const lc = e.lc || (e.lc = e.tok.toLowerCase());
   if (lc.includes(q)) return true;
   if (String(e.id) === q) return true;
-  // 纯 ASCII 查询不需要再比对还原后的文本（Ġthe 本身就含 the）
+  // 纯 ASCII 查询不用再比对还原文本（Ġthe 本身就含 the）；中文必须比
   if (state.decode && (q.includes(' ') || /[^\x00-\x7F]/.test(q))) {
-    if (displayText(e).toLowerCase().includes(q)) return true;
+    if (decodedText(e).toLowerCase().includes(q)) return true;
   }
   return false;
 }
@@ -554,6 +592,18 @@ function applyFilter(resetScroll = true) {
   }
   state.filtered = out;
   if (resetScroll) listEl.scrollTop = 0;
+
+  if (state.loaded) {
+    let idx = state.selId != null ? out.findIndex((i) => state.entries[i].id === state.selId) : -1;
+    if (idx < 0 && out.length) idx = 0;
+    if (idx >= 0) {
+      state.sel = idx;
+      showDetail(state.entries[out[idx]]);
+    } else {
+      state.sel = -1;
+    }
+  }
+
   renderList();
   renderStat();
 }
@@ -636,6 +686,7 @@ function ensureVisible(i) {
 function selectIndex(i, scroll = true) {
   if (i < 0 || i >= state.filtered.length) return;
   state.sel = i;
+  state.selId = state.entries[state.filtered[i]].id;
   if (scroll) ensureVisible(i);
   paint();
   showDetail(state.entries[state.filtered[i]]);
@@ -650,22 +701,23 @@ function showDetail(e) {
   $('#detail').classList.remove('idle');
   $('#dTok').textContent = displayText(e) || ' ';
   const bytes = TE.encode(e.tok);
-  const decodable = looksByteLevel(e.tok) ? gpt2DecodeToBytes(e.tok) : null;
+  const decodable = state.byteLevel ? gpt2DecodeToBytes(e.tok) : null;
   const decodedBytes = decodable || bytes;
-  const text = TD.decode(decodedBytes);
+  const strictText = decodeStrict(decodedBytes);
+  const text = strictText === null ? e.tok : strictText;
 
   $('#dKv').innerHTML = [
     ['id', e.id],
-    ['字节数', bytes.length],
-    ['字符数', [...e.tok].length],
+    ['字节数', decodedBytes.length],
+    ['字符数', [...text].length],
     ['原始', '"' + escapeQuoted(e.tok) + '"'],
     ['类型', looksSpecial(e.tok) ? '特殊/控制' : (e.added ? 'added_token' : '普通')],
-    ['编码', looksByteLevel(e.tok) ? 'GPT-2 byte-level' : (looksSPM(e.tok) ? 'SentencePiece ▁' : '—')],
+    ['编码', state.byteLevel ? 'byte-level BPE' : (looksSPM(e.tok) ? 'SentencePiece ▁' : '—')],
   ].map(([k, v]) => `<dt>${k}</dt><dd>${escapeHtml(String(v))}</dd>`).join('');
 
   $('#dHex').textContent = Array.from(decodedBytes).map((b) => b.toString(16).padStart(2, '0')).join(' ') || '—';
-  $('#dTextHint').innerHTML = decodable
-    ? '按 byte-level 还原后解码：<code>' + escapeHtml(escapeQuoted(text)) + '</code>'
+  $('#dTextHint').innerHTML = strictText === null
+    ? '这是不完整的 UTF-8 字节片段（半个字），按原始 token 显示'
     : (looksSPM(e.tok) ? '▁ 代表词首空格' : 'UTF-8 解码：<code>' + escapeHtml(escapeQuoted(text)) + '</code>');
 }
 
@@ -683,6 +735,7 @@ function showMeta(kind, meta) {
 // ---------------------------------------------------------------- loading
 function loadEntries(kind, entries, meta) {
   state.entries = entries;
+  state.byteLevel = detectByteLevel(entries);
   state.decodeCache.clear();
   state.sel = -1;
   state.loaded = true;
@@ -850,6 +903,41 @@ function fallbackCopy(text) {
   ta.remove();
 }
 
+const SAMPLES = [
+  ['samples/deepseek-v4.1.json', 'DeepSeek V4.1', '129,280'],
+  ['samples/gpt-oss.json', 'OpenAI gpt-oss', '200,019'],
+  ['samples/qwen4.json', 'Qwen4', '248,077'],
+  ['samples/glm-5.3.json', 'GLM-5.3', '154,856'],
+  ['samples/ernie-5.5.json', 'ERNIE 5.5', '201,216'],
+];
+
+function renderSamples() {
+  const el = $('#samples');
+  if (!el) return;
+  el.innerHTML = '<div class="slabel">内置示例词表</div>' + SAMPLES.map(([path, name, cnt]) =>
+    `<button class="sbtn" data-path="${path}" data-name="${name}"><b>${name}</b><span>${cnt} tokens</span></button>`
+  ).join('');
+  el.addEventListener('click', (e) => {
+    const btn = e.target.closest('.sbtn');
+    if (!btn) return;
+    loadSample(btn.dataset.path, btn.dataset.name);
+  });
+}
+
+async function loadSample(path, name) {
+  try {
+    toast('正在加载 ' + name + ' …', 30000);
+    const r = await fetch(path, { cache: 'no-cache' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const text = await r.text();
+    const res = buildFromText(text, path.split('/').pop());
+    const meta = [['示例', name], ...(res.meta || [])];
+    loadEntries(res.kind, res.entries, meta);
+  } catch (err) {
+    toast('示例加载失败：' + err.message + '。用 file:// 直接打开时浏览器不允许读本地文件，请用「打开文件…」或起个本地服务。', 7000);
+  }
+}
+
 $('#welcome').addEventListener('click', (e) => {
   const btn = e.target.closest('[data-copy]');
   if (!btn) return;
@@ -885,6 +973,7 @@ $('#btnExport').onclick = () => {
 };
 
 // 首屏
+renderSamples();
 $('#detail').classList.add('idle');
 renderStat();
 paint();
