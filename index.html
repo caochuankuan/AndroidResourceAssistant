@@ -9,7 +9,7 @@
     <title>Yujian 遇见 · 工具与资源工作台</title>
     <script>
         (() => {
-            const themes = ['cyber', 'matrix', 'synth', 'amber', 'ocean', 'sakura', 'crimson', 'graphite', 'daylight', 'ice', 'aqua-2027', 'cloud-2026', 'mocha-2025', 'peach-2024', 'magenta-2023', 'eink-paper', 'brutal-bauhaus', 'win95-retro', 'macos-dock', 'blueprint-cad', 'clay-soft', 'newspaper-times', 'arcade-pixel', 'zen-washi', 'aurora-bento', 'miuix'];
+            const themes = ['cyber', 'matrix', 'synth', 'amber', 'ocean', 'sakura', 'crimson', 'graphite', 'daylight', 'ice', 'aqua-2027', 'cloud-2026', 'mocha-2025', 'peach-2024', 'magenta-2023', 'eink-paper', 'brutal-bauhaus', 'win95-retro', 'macos-dock', 'blueprint-cad', 'clay-soft', 'newspaper-times', 'arcade-pixel', 'zen-washi', 'aurora-bento', 'miuix', 'miuix-bay'];
             try {
                 const savedTheme = localStorage.getItem('android-resource-assistant-theme');
                 if (themes.includes(savedTheme)) {
@@ -613,7 +613,7 @@
             --ambient-b: rgba(129, 140, 248, 0.22);
         }
 
-        html[data-theme="miuix"] {
+        :is(html[data-theme="miuix"], html[data-theme="miuix-bay"]) {
             color-scheme: light;
             --font-body: "MiSans VF", "MiSans", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
             --bg: #ebeff6;
@@ -2978,25 +2978,25 @@
         /* =========================================================
            Miuix · HyperOS 蓝白毛玻璃与连续圆角
            ========================================================= */
-        html[data-theme="miuix"] body {
+        :is(html[data-theme="miuix"], html[data-theme="miuix-bay"]) body {
             background:
                 radial-gradient(circle at 50% -15%, rgba(52, 130, 255, 0.12), transparent 48%),
                 var(--bg);
         }
 
-        html[data-theme="miuix"] .page-grid,
-        html[data-theme="miuix"] .scanlines,
-        html[data-theme="miuix"] .topbar::before,
-        html[data-theme="miuix"] .topbar::after,
-        html[data-theme="miuix"] .card::before {
+        :is(html[data-theme="miuix"], html[data-theme="miuix-bay"]) .page-grid,
+        :is(html[data-theme="miuix"], html[data-theme="miuix-bay"]) .scanlines,
+        :is(html[data-theme="miuix"], html[data-theme="miuix-bay"]) .topbar::before,
+        :is(html[data-theme="miuix"], html[data-theme="miuix-bay"]) .topbar::after,
+        :is(html[data-theme="miuix"], html[data-theme="miuix-bay"]) .card::before {
             display: none;
         }
 
-        html[data-theme="miuix"] .ambient {
+        :is(html[data-theme="miuix"], html[data-theme="miuix-bay"]) .ambient {
             animation: none;
         }
 
-        html[data-theme="miuix"] .topbar {
+        :is(html[data-theme="miuix"], html[data-theme="miuix-bay"]) .topbar {
             min-height: 64px;
             border-radius: 999px;
             background: rgba(255, 255, 255, 0.7);
@@ -3006,7 +3006,7 @@
             -webkit-backdrop-filter: blur(28px) saturate(155%);
         }
 
-        html[data-theme="miuix"] .brand-mark {
+        :is(html[data-theme="miuix"], html[data-theme="miuix-bay"]) .brand-mark {
             border-radius: 13px;
             background: linear-gradient(135deg, #5598ff, #2673f5);
             color: #ffffff;
@@ -3015,42 +3015,42 @@
             letter-spacing: -0.04em;
         }
 
-        html[data-theme="miuix"] .brand-copy strong {
+        :is(html[data-theme="miuix"], html[data-theme="miuix-bay"]) .brand-copy strong {
             font-size: 0.95rem;
             letter-spacing: -0.01em;
         }
 
-        html[data-theme="miuix"] .brand-copy span {
+        :is(html[data-theme="miuix"], html[data-theme="miuix-bay"]) .brand-copy span {
             font-size: 0.62rem;
             letter-spacing: 0.02em;
         }
 
-        html[data-theme="miuix"] .system-status {
+        :is(html[data-theme="miuix"], html[data-theme="miuix-bay"]) .system-status {
             font-size: 0.7rem;
             letter-spacing: 0.02em;
         }
 
-        html[data-theme="miuix"] .status-dot {
+        :is(html[data-theme="miuix"], html[data-theme="miuix-bay"]) .status-dot {
             background: #23a974;
             box-shadow: none;
             animation: none;
         }
 
-        html[data-theme="miuix"] .theme-toggle {
+        :is(html[data-theme="miuix"], html[data-theme="miuix-bay"]) .theme-toggle {
             border-radius: 999px;
             background: rgba(52, 130, 255, 0.07);
             border-color: transparent;
             color: var(--text-secondary);
         }
 
-        html[data-theme="miuix"] .theme-toggle:hover,
-        html[data-theme="miuix"] .theme-picker.open .theme-toggle {
+        :is(html[data-theme="miuix"], html[data-theme="miuix-bay"]) .theme-toggle:hover,
+        :is(html[data-theme="miuix"], html[data-theme="miuix-bay"]) .theme-picker.open .theme-toggle {
             background: rgba(52, 130, 255, 0.13);
             border-color: transparent;
             color: var(--accent);
         }
 
-        html[data-theme="miuix"] .theme-menu {
+        :is(html[data-theme="miuix"], html[data-theme="miuix-bay"]) .theme-menu {
             padding: 8px;
             border-radius: 24px;
             background: rgba(255, 255, 255, 0.98);
@@ -3061,12 +3061,12 @@
             scrollbar-color: rgba(20, 28, 46, 0.2) transparent;
         }
 
-        html[data-theme="miuix"] .theme-menu::-webkit-scrollbar-thumb {
+        :is(html[data-theme="miuix"], html[data-theme="miuix-bay"]) .theme-menu::-webkit-scrollbar-thumb {
             background: rgba(20, 28, 46, 0.2);
             border-radius: 999px;
         }
 
-        html[data-theme="miuix"] .theme-menu-head {
+        :is(html[data-theme="miuix"], html[data-theme="miuix-bay"]) .theme-menu-head {
             top: -8px;
             margin: -8px -8px 6px;
             padding: 12px 14px 10px;
@@ -3076,43 +3076,43 @@
             letter-spacing: 0.04em;
         }
 
-        html[data-theme="miuix"] .theme-option {
+        :is(html[data-theme="miuix"], html[data-theme="miuix-bay"]) .theme-option {
             border-radius: 14px;
             padding: 10px;
         }
 
-        html[data-theme="miuix"] .theme-option:hover {
+        :is(html[data-theme="miuix"], html[data-theme="miuix-bay"]) .theme-option:hover {
             background: rgba(52, 130, 255, 0.06);
             border-color: transparent;
         }
 
-        html[data-theme="miuix"] .theme-option.active {
+        :is(html[data-theme="miuix"], html[data-theme="miuix-bay"]) .theme-option.active {
             background: rgba(52, 130, 255, 0.11);
             border-color: transparent;
             color: var(--text);
         }
 
-        html[data-theme="miuix"] .theme-swatch {
+        :is(html[data-theme="miuix"], html[data-theme="miuix-bay"]) .theme-swatch {
             border-radius: 999px;
             border-color: rgba(20, 28, 46, 0.08);
             box-shadow: none;
         }
 
-        html[data-theme="miuix"] .theme-option-copy strong {
+        :is(html[data-theme="miuix"], html[data-theme="miuix-bay"]) .theme-option-copy strong {
             font-weight: 600;
             letter-spacing: 0;
         }
 
-        html[data-theme="miuix"] .theme-option-copy small {
+        :is(html[data-theme="miuix"], html[data-theme="miuix-bay"]) .theme-option-copy small {
             letter-spacing: 0.03em;
         }
 
-        html[data-theme="miuix"] .toolbar {
+        :is(html[data-theme="miuix"], html[data-theme="miuix-bay"]) .toolbar {
             margin-top: 28px;
             margin-bottom: 24px;
         }
 
-        html[data-theme="miuix"] .command-center {
+        :is(html[data-theme="miuix"], html[data-theme="miuix-bay"]) .command-center {
             border-radius: 26px;
             background: rgba(255, 255, 255, 0.72);
             border: 1px solid rgba(255, 255, 255, 0.9);
@@ -3121,7 +3121,7 @@
             -webkit-backdrop-filter: blur(28px) saturate(155%);
         }
 
-        html[data-theme="miuix"] .command-head {
+        :is(html[data-theme="miuix"], html[data-theme="miuix-bay"]) .command-head {
             min-height: 42px;
             background: transparent;
             border-bottom: 1px solid var(--border);
@@ -3130,16 +3130,16 @@
             color: var(--text-secondary);
         }
 
-        html[data-theme="miuix"] .command-head strong {
+        :is(html[data-theme="miuix"], html[data-theme="miuix-bay"]) .command-head strong {
             color: var(--accent);
             font-weight: 600;
         }
 
-        html[data-theme="miuix"] .command-body {
+        :is(html[data-theme="miuix"], html[data-theme="miuix-bay"]) .command-body {
             padding: 18px 20px 10px;
         }
 
-        html[data-theme="miuix"] .search-box {
+        :is(html[data-theme="miuix"], html[data-theme="miuix-bay"]) .search-box {
             min-height: 46px;
             padding: 0 18px;
             border-radius: 999px;
@@ -3147,51 +3147,51 @@
             border: 1px solid transparent;
         }
 
-        html[data-theme="miuix"] .search-box::before {
+        :is(html[data-theme="miuix"], html[data-theme="miuix-bay"]) .search-box::before {
             content: none;
         }
 
-        html[data-theme="miuix"] .search-box:focus-within {
+        :is(html[data-theme="miuix"], html[data-theme="miuix-bay"]) .search-box:focus-within {
             background: #ffffff;
             border-color: rgba(52, 130, 255, 0.45);
             box-shadow: 0 0 0 4px rgba(52, 130, 255, 0.09);
         }
 
-        html[data-theme="miuix"] .search-icon {
+        :is(html[data-theme="miuix"], html[data-theme="miuix-bay"]) .search-icon {
             width: 17px;
             height: 17px;
             color: var(--text-muted);
         }
 
-        html[data-theme="miuix"] .search-box input {
+        :is(html[data-theme="miuix"], html[data-theme="miuix-bay"]) .search-box input {
             font-size: 0.88rem;
             letter-spacing: 0;
         }
 
-        html[data-theme="miuix"] .search-shortcut {
+        :is(html[data-theme="miuix"], html[data-theme="miuix-bay"]) .search-shortcut {
             border-radius: 8px;
             background: rgba(255, 255, 255, 0.85);
             border-color: var(--border);
             color: var(--text-muted);
         }
 
-        html[data-theme="miuix"] .search-clear {
+        :is(html[data-theme="miuix"], html[data-theme="miuix-bay"]) .search-clear {
             border-radius: 50%;
             background: rgba(20, 28, 46, 0.08);
         }
 
-        html[data-theme="miuix"] .search-clear:hover {
+        :is(html[data-theme="miuix"], html[data-theme="miuix-bay"]) .search-clear:hover {
             background: rgba(52, 130, 255, 0.14);
             color: var(--accent);
         }
 
-        html[data-theme="miuix"] .filter-tabs {
+        :is(html[data-theme="miuix"], html[data-theme="miuix-bay"]) .filter-tabs {
             gap: 8px;
             padding: 8px 20px 18px;
             border-top: 0;
         }
 
-        html[data-theme="miuix"] .filter-tab {
+        :is(html[data-theme="miuix"], html[data-theme="miuix-bay"]) .filter-tab {
             padding: 8px 16px;
             border-radius: 999px;
             font-size: 0.8rem;
@@ -3200,28 +3200,28 @@
             color: var(--text-secondary);
         }
 
-        html[data-theme="miuix"] .filter-tab::before {
+        :is(html[data-theme="miuix"], html[data-theme="miuix-bay"]) .filter-tab::before {
             content: none;
         }
 
-        html[data-theme="miuix"] .filter-tab:hover {
+        :is(html[data-theme="miuix"], html[data-theme="miuix-bay"]) .filter-tab:hover {
             background: rgba(52, 130, 255, 0.07);
             color: var(--accent);
         }
 
-        html[data-theme="miuix"] .filter-tab.active {
+        :is(html[data-theme="miuix"], html[data-theme="miuix-bay"]) .filter-tab.active {
             background: var(--accent);
             color: #ffffff;
             border-color: transparent;
             box-shadow: 0 6px 16px rgba(52, 130, 255, 0.24);
         }
 
-        html[data-theme="miuix"] .grid {
+        :is(html[data-theme="miuix"], html[data-theme="miuix-bay"]) .grid {
             grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
             gap: 18px;
         }
 
-        html[data-theme="miuix"] .card {
+        :is(html[data-theme="miuix"], html[data-theme="miuix-bay"]) .card {
             min-height: 208px;
             padding: 24px;
             border-radius: 24px;
@@ -3233,7 +3233,7 @@
             -webkit-backdrop-filter: blur(16px);
         }
 
-        html[data-theme="miuix"] .card::after {
+        :is(html[data-theme="miuix"], html[data-theme="miuix-bay"]) .card::after {
             content: counter(tool-card, decimal-leading-zero);
             top: 18px;
             right: 20px;
@@ -3246,14 +3246,14 @@
             letter-spacing: 0.02em;
         }
 
-        html[data-theme="miuix"] .card:hover {
+        :is(html[data-theme="miuix"], html[data-theme="miuix-bay"]) .card:hover {
             transform: translateY(-3px);
             background: #ffffff;
             border-color: rgba(52, 130, 255, 0.24);
             box-shadow: 0 18px 42px rgba(30, 64, 140, 0.11);
         }
 
-        html[data-theme="miuix"] .card-icon {
+        :is(html[data-theme="miuix"], html[data-theme="miuix-bay"]) .card-icon {
             width: 44px;
             height: 44px;
             border-radius: 14px;
@@ -3261,32 +3261,32 @@
             border-color: transparent;
         }
 
-        html[data-theme="miuix"] .card-icon svg,
-        html[data-theme="miuix"] .card:hover .card-icon svg {
+        :is(html[data-theme="miuix"], html[data-theme="miuix-bay"]) .card-icon svg,
+        :is(html[data-theme="miuix"], html[data-theme="miuix-bay"]) .card:hover .card-icon svg {
             width: 23px;
             height: 23px;
             stroke: var(--accent);
             filter: none;
         }
 
-        html[data-theme="miuix"] .card:hover .card-icon {
+        :is(html[data-theme="miuix"], html[data-theme="miuix-bay"]) .card:hover .card-icon {
             background: rgba(52, 130, 255, 0.14);
             border-color: transparent;
         }
 
-        html[data-theme="miuix"] .card-title {
+        :is(html[data-theme="miuix"], html[data-theme="miuix-bay"]) .card-title {
             padding-right: 44px;
             font-size: 1.05rem;
             font-weight: 650;
             letter-spacing: -0.01em;
         }
 
-        html[data-theme="miuix"] .card-desc {
+        :is(html[data-theme="miuix"], html[data-theme="miuix-bay"]) .card-desc {
             font-size: 0.82rem;
             line-height: 1.65;
         }
 
-        html[data-theme="miuix"] .card-footer {
+        :is(html[data-theme="miuix"], html[data-theme="miuix-bay"]) .card-footer {
             margin-top: 4px;
             padding-top: 12px;
             border-top: 1px solid var(--border);
@@ -3295,47 +3295,679 @@
             letter-spacing: 0;
         }
 
-        html[data-theme="miuix"] .card-footer > span:first-child::before {
+        :is(html[data-theme="miuix"], html[data-theme="miuix-bay"]) .card-footer > span:first-child::before {
             content: none;
         }
 
-        html[data-theme="miuix"] .no-results {
+        :is(html[data-theme="miuix"], html[data-theme="miuix-bay"]) .no-results {
             padding: 36px 20px;
             border-radius: 24px;
             background: rgba(255, 255, 255, 0.85);
             border: 1px solid var(--border);
         }
 
-        html[data-theme="miuix"] .no-results::before {
+        :is(html[data-theme="miuix"], html[data-theme="miuix-bay"]) .no-results::before {
             content: none;
         }
 
         @media (max-width: 620px) {
-            html[data-theme="miuix"] .topbar {
+            :is(html[data-theme="miuix"], html[data-theme="miuix-bay"]) .topbar {
                 border-radius: 22px;
                 padding: 0 10px 0 12px;
             }
 
-            html[data-theme="miuix"] .theme-toggle {
+            :is(html[data-theme="miuix"], html[data-theme="miuix-bay"]) .theme-toggle {
                 border-radius: 999px;
             }
 
-            html[data-theme="miuix"] .command-body {
+            :is(html[data-theme="miuix"], html[data-theme="miuix-bay"]) .command-body {
                 padding: 12px 12px 8px;
             }
 
-            html[data-theme="miuix"] .filter-tabs {
+            :is(html[data-theme="miuix"], html[data-theme="miuix-bay"]) .filter-tabs {
                 padding: 4px 12px 14px;
             }
 
-            html[data-theme="miuix"] .grid {
+            :is(html[data-theme="miuix"], html[data-theme="miuix-bay"]) .grid {
                 grid-template-columns: 1fr;
                 gap: 12px;
             }
 
-            html[data-theme="miuix"] .card {
+            :is(html[data-theme="miuix"], html[data-theme="miuix-bay"]) .card {
                 min-height: 0;
                 padding: 20px;
+            }
+        }
+
+        .bay-hero {
+            display: none;
+        }
+
+        html[data-theme="miuix-bay"] {
+            --bay-clearance: 0px;
+            --bay-bleed: 96px;
+            --bay-page-bg: #ebeff6;
+            --bay-card-bg: rgba(255, 255, 255, 0.88);
+            --bay-card-hover: #ffffff;
+            --bay-field-bg: rgba(235, 240, 250, 0.85);
+            --bay-glass-bg: rgba(255, 255, 255, 0.66);
+            --bay-glass-color: #141c2e;
+            --bay-glass-muted: rgba(20, 28, 46, 0.64);
+            --bay-glass-border: rgba(255, 255, 255, 0.78);
+            --bay-menu-bg: #ffffff;
+            --bay-border: rgba(20, 28, 46, 0.07);
+            --bay-sky: #287bd7;
+            --bay-accent: #3482ff;
+            color-scheme: light;
+        }
+
+        html[data-theme="miuix-bay"] body {
+            background: var(--bay-page-bg);
+            transition: background-color 0.45s ease;
+        }
+
+        html[data-theme="miuix-bay"] .ambient {
+            display: none;
+        }
+
+        html[data-theme="miuix-bay"] .topbar {
+            position: fixed;
+            top: calc(12px + env(safe-area-inset-top, 0px));
+            left: 0;
+            right: 0;
+            z-index: 60;
+            width: min(1120px, calc(100% - 32px));
+            margin: 0 auto;
+            border-radius: 999px;
+            background: var(--bay-glass-bg);
+            border-color: var(--bay-glass-border);
+            color: var(--bay-glass-color);
+            box-shadow: 0 14px 40px rgba(10, 24, 52, 0.12);
+            transition: background-color 0.4s ease, border-color 0.4s ease, color 0.4s ease, box-shadow 0.3s ease;
+        }
+
+        html[data-theme="miuix-bay"] .brand {
+            color: var(--bay-glass-color);
+        }
+
+        html[data-theme="miuix-bay"] .brand-copy span,
+        html[data-theme="miuix-bay"] .system-status {
+            color: var(--bay-glass-muted);
+        }
+
+        html[data-theme="miuix-bay"] .brand-mark {
+            color: #ffffff;
+            background: linear-gradient(135deg, #5598ff, #2673f5);
+        }
+
+        html[data-theme="miuix-bay"] .theme-toggle {
+            background: var(--bay-field-bg);
+            color: var(--bay-glass-color);
+            border-color: transparent;
+        }
+
+        html[data-theme="miuix-bay"] .theme-toggle:hover,
+        html[data-theme="miuix-bay"] .theme-picker.open .theme-toggle {
+            background: var(--bay-field-bg);
+            color: var(--bay-glass-color);
+            border-color: var(--bay-accent);
+        }
+
+        html[data-theme="miuix-bay"] .theme-menu,
+        html[data-theme="miuix-bay"] .theme-menu-head {
+            background: var(--bay-menu-bg);
+            border-color: var(--bay-border);
+        }
+
+        html[data-theme="miuix-bay"] .theme-option {
+            color: var(--bay-glass-color);
+        }
+
+        html[data-theme="miuix-bay"] .theme-option-copy small {
+            color: var(--bay-glass-muted);
+        }
+
+        html[data-theme="miuix-bay"] .theme-option:hover,
+        html[data-theme="miuix-bay"] .theme-option.active {
+            background: var(--bay-field-bg);
+            color: var(--bay-glass-color);
+        }
+
+        html[data-theme="miuix-bay"] .bay-hero {
+            --bay-clearance: 0px;
+            --bay-bleed: 96px;
+            position: relative;
+            display: flex;
+            align-items: flex-start;
+            width: 100%;
+            min-height: calc(100svh + var(--bay-bleed));
+            padding: calc(96px + env(safe-area-inset-top, 0px)) 0 calc(64px + var(--bay-bleed));
+            overflow: hidden;
+            isolation: isolate;
+        }
+
+        html[data-theme="miuix-bay"] .bay-hero [hidden] {
+            display: none !important;
+        }
+
+        html[data-theme="miuix-bay"] .bay-scene {
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            overflow: hidden;
+            background: linear-gradient(var(--bay-sky), #152742 55%);
+        }
+
+        html[data-theme="miuix-bay"] .bay-scene::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: calc(var(--bay-bleed) + 64px);
+            background: linear-gradient(transparent, var(--bay-page-bg));
+            pointer-events: none;
+        }
+
+        html[data-theme="miuix-bay"] .bay-canvas {
+            position: absolute;
+            inset: 0;
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        html[data-theme="miuix-bay"] .bay-still {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+        }
+
+        html[data-theme="miuix-bay"] .bay-still img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: 25% center;
+            transition: opacity 0.32s ease;
+        }
+
+        html[data-theme="miuix-bay"] .bay-overlay {
+            position: relative;
+            z-index: 3;
+            width: min(1320px, calc(100% - 48px));
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) clamp(340px, 32vw, 440px);
+            align-items: center;
+            gap: clamp(24px, 4vw, 56px);
+            min-height: calc(100svh - 170px);
+        }
+
+        html[data-theme="miuix-bay"] .bay-panel-col {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            width: 100%;
+            min-width: 0;
+        }
+
+        html[data-theme="miuix-bay"] .bay-card {
+            border-radius: 26px;
+            background: var(--bay-glass-bg);
+            color: var(--bay-glass-color);
+            border: 1px solid var(--bay-glass-border);
+            box-shadow: 0 24px 64px rgba(10, 24, 52, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+            backdrop-filter: blur(28px) saturate(155%);
+            -webkit-backdrop-filter: blur(28px) saturate(155%);
+            overflow: hidden;
+            transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease, transform 0.18s ease-out;
+            will-change: transform;
+        }
+
+        html[data-theme="miuix-bay"] .bay-hud {
+            padding: 16px 20px;
+        }
+
+        html[data-theme="miuix-bay"] .bay-hud-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        html[data-theme="miuix-bay"] .bay-hud-toggle {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0;
+            background: none;
+            border: 0;
+            color: inherit;
+            font-family: inherit;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        html[data-theme="miuix-bay"] .bay-sun-badge {
+            flex: 0 0 auto;
+            width: 40px;
+            height: 40px;
+            display: grid;
+            place-items: center;
+            border-radius: 14px;
+            background: var(--bay-field-bg);
+            color: var(--bay-accent);
+        }
+
+        html[data-theme="miuix-bay"] .bay-sun-badge svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        html[data-theme="miuix-bay"] .bay-hud-titles {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        html[data-theme="miuix-bay"] .bay-hud-title {
+            font-size: 0.95rem;
+            font-weight: 650;
+            letter-spacing: 0;
+        }
+
+        html[data-theme="miuix-bay"] .bay-hud-status {
+            font-size: 0.75rem;
+            color: var(--bay-glass-muted);
+        }
+
+        html[data-theme="miuix-bay"] .bay-hud-chevron {
+            width: 16px;
+            height: 16px;
+            flex: 0 0 auto;
+            color: var(--bay-glass-muted);
+            transition: transform 0.25s ease;
+        }
+
+        html[data-theme="miuix-bay"] .bay-hud-toggle[aria-expanded="true"] .bay-hud-chevron {
+            transform: rotate(180deg);
+        }
+
+        html[data-theme="miuix-bay"] .bay-switch {
+            position: relative;
+            flex: 0 0 auto;
+            width: 44px;
+            height: 26px;
+            padding: 0;
+            border: 0;
+            border-radius: 999px;
+            background: rgba(128, 140, 165, 0.32);
+            cursor: pointer;
+            transition: background-color 0.22s ease;
+        }
+
+        html[data-theme="miuix-bay"] .bay-switch::after {
+            content: "";
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #ffffff;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+            transition: transform 0.22s cubic-bezier(0.2, 1.4, 0.4, 1);
+        }
+
+        html[data-theme="miuix-bay"] .bay-switch[aria-checked="true"] {
+            background: var(--bay-accent);
+        }
+
+        html[data-theme="miuix-bay"] .bay-switch[aria-checked="true"]::after {
+            transform: translateX(18px);
+        }
+
+        html[data-theme="miuix-bay"] .bay-drawer {
+            display: grid;
+            grid-template-rows: 0fr;
+            opacity: 0;
+            transition: grid-template-rows 0.3s ease, opacity 0.25s ease;
+        }
+
+        html[data-theme="miuix-bay"] .bay-drawer.open {
+            grid-template-rows: 1fr;
+            opacity: 1;
+        }
+
+        html[data-theme="miuix-bay"] .bay-drawer-inner {
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        html[data-theme="miuix-bay"] .bay-controls {
+            margin-top: 14px;
+            padding-top: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            border-top: 1px solid var(--bay-glass-border);
+        }
+
+        html[data-theme="miuix-bay"] .bay-label-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 0.76rem;
+            color: var(--bay-glass-muted);
+        }
+
+        html[data-theme="miuix-bay"] .bay-label-right {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--bay-glass-color);
+            font-weight: 600;
+        }
+
+        html[data-theme="miuix-bay"] .bay-mini-btn {
+            padding: 3px 9px;
+            border: 0;
+            border-radius: 999px;
+            background: var(--bay-field-bg);
+            color: var(--bay-accent);
+            font-family: inherit;
+            font-size: 0.68rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        html[data-theme="miuix-bay"] .bay-mini-btn.active,
+        html[data-theme="miuix-bay"] .bay-mini-btn:hover {
+            background: var(--bay-accent);
+            color: #ffffff;
+        }
+
+        html[data-theme="miuix-bay"] .bay-range {
+            width: 100%;
+            height: 20px;
+            margin: 0 0 6px;
+            appearance: none;
+            -webkit-appearance: none;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        html[data-theme="miuix-bay"] .bay-range::-webkit-slider-runnable-track {
+            height: 6px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--bay-accent) 0 var(--p, 50%), rgba(128, 140, 165, 0.26) var(--p, 50%) 100%);
+        }
+
+        html[data-theme="miuix-bay"] .bay-range::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 16px;
+            height: 16px;
+            margin-top: -5px;
+            border: 0;
+            border-radius: 50%;
+            background: #ffffff;
+            box-shadow: 0 1px 5px rgba(0, 0, 0, 0.24);
+        }
+
+        html[data-theme="miuix-bay"] .bay-range::-moz-range-track {
+            height: 6px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--bay-accent) 0 var(--p, 50%), rgba(128, 140, 165, 0.26) var(--p, 50%) 100%);
+        }
+
+        html[data-theme="miuix-bay"] .bay-range::-moz-range-thumb {
+            width: 16px;
+            height: 16px;
+            border: 0;
+            border-radius: 50%;
+            background: #ffffff;
+            box-shadow: 0 1px 5px rgba(0, 0, 0, 0.24);
+        }
+
+        html[data-theme="miuix-bay"] .bay-identity {
+            padding: 30px 30px 28px;
+        }
+
+        html[data-theme="miuix-bay"] .bay-identity h1 {
+            margin: 0;
+            font-size: clamp(1.85rem, 2.7vw, 2.4rem);
+            font-weight: 750;
+            line-height: 1.15;
+            letter-spacing: -0.04em;
+        }
+
+        html[data-theme="miuix-bay"] .bay-identity p {
+            margin: 12px 0 22px;
+            font-size: 0.9rem;
+            line-height: 1.7;
+            color: var(--bay-glass-muted);
+        }
+
+        html[data-theme="miuix-bay"] .bay-cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        html[data-theme="miuix-bay"] .bay-cta {
+            flex: 1;
+            min-height: 44px;
+            padding: 0 18px;
+            border-radius: 999px;
+            font-family: inherit;
+            font-size: 0.86rem;
+            font-weight: 650;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        html[data-theme="miuix-bay"] .bay-cta-primary {
+            border: 1px solid transparent;
+            background: var(--bay-accent);
+            color: #ffffff;
+            box-shadow: 0 10px 26px rgba(52, 130, 255, 0.26);
+        }
+
+        html[data-theme="miuix-bay"] .bay-cta-secondary {
+            border: 1px solid var(--bay-glass-border);
+            background: var(--bay-field-bg);
+            color: var(--bay-glass-color);
+        }
+
+        html[data-theme="miuix-bay"] .bay-cta:hover {
+            transform: translateY(-2px);
+        }
+
+        html[data-theme="miuix-bay"] .bay-cta:focus-visible,
+        html[data-theme="miuix-bay"] .bay-hud button:focus-visible,
+        html[data-theme="miuix-bay"] .bay-range:focus-visible {
+            outline: 2px solid var(--bay-accent);
+            outline-offset: 3px;
+        }
+
+        html[data-theme="miuix-bay"] .bay-scroll-cue {
+            position: absolute;
+            left: 50%;
+            bottom: calc(var(--bay-bleed) + 16px);
+            z-index: 4;
+            transform: translateX(-50%);
+            padding: 8px 16px;
+            border-radius: 999px;
+            background: var(--bay-glass-bg);
+            color: var(--bay-glass-color);
+            border: 1px solid var(--bay-glass-border);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            font-size: 0.74rem;
+            font-weight: 600;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        html[data-theme="miuix-bay"] .toolbar {
+            position: relative;
+            z-index: 5;
+            margin-top: 8px;
+            scroll-margin-top: 92px;
+        }
+
+        html[data-theme="miuix-bay"] .command-center {
+            background: var(--bay-card-bg);
+            border-color: var(--bay-border);
+            box-shadow: 0 16px 44px rgba(15, 30, 64, 0.07);
+        }
+
+        html[data-theme="miuix-bay"] .command-head {
+            color: var(--bay-glass-muted);
+            border-bottom-color: var(--bay-border);
+        }
+
+        html[data-theme="miuix-bay"] .command-head strong {
+            color: var(--bay-accent);
+        }
+
+        html[data-theme="miuix-bay"] .search-box {
+            background: var(--bay-field-bg);
+        }
+
+        html[data-theme="miuix-bay"] .search-box:focus-within {
+            background: var(--bay-card-hover);
+            border-color: var(--bay-accent);
+        }
+
+        html[data-theme="miuix-bay"] .search-shortcut {
+            background: var(--bay-card-bg);
+        }
+
+        html[data-theme="miuix-bay"] .filter-tab {
+            color: var(--bay-glass-muted);
+        }
+
+        html[data-theme="miuix-bay"] .filter-tab.active {
+            color: #ffffff;
+            background: var(--bay-accent);
+        }
+
+        html[data-theme="miuix-bay"] .card {
+            background: var(--bay-card-bg);
+            border-color: var(--bay-border);
+            box-shadow: 0 8px 28px rgba(10, 24, 52, 0.06);
+        }
+
+        html[data-theme="miuix-bay"] .card:hover {
+            background: var(--bay-card-hover);
+            border-color: var(--bay-accent);
+            box-shadow: 0 18px 42px rgba(10, 24, 52, 0.12);
+        }
+
+        html[data-theme="miuix-bay"] .card-title {
+            color: var(--bay-glass-color);
+        }
+
+        html[data-theme="miuix-bay"] .card-desc {
+            color: var(--bay-glass-muted);
+        }
+
+        html[data-theme="miuix-bay"] .card-icon {
+            background: var(--bay-field-bg);
+        }
+
+        html[data-theme="miuix-bay"] .card-icon svg,
+        html[data-theme="miuix-bay"] .card:hover .card-icon svg {
+            stroke: var(--bay-accent);
+        }
+
+        html[data-theme="miuix-bay"] .card::after {
+            background: var(--bay-field-bg);
+            color: var(--bay-accent);
+        }
+
+        html[data-theme="miuix-bay"] .card-footer {
+            color: var(--bay-accent);
+            border-top-color: var(--bay-border);
+        }
+
+        html[data-theme="miuix-bay"] .no-results {
+            background: var(--bay-card-bg);
+            color: var(--bay-glass-muted);
+            border-color: var(--bay-border);
+        }
+
+        @media (max-width: 920px) {
+            html[data-theme="miuix-bay"] .bay-hero {
+                --bay-clearance: clamp(280px, 76vw, 480px);
+                --bay-bleed: 84px;
+                min-height: 0;
+                padding-top: calc(76px + env(safe-area-inset-top, 0px));
+                padding-bottom: calc(40px + var(--bay-bleed));
+            }
+
+            html[data-theme="miuix-bay"] .bay-overlay {
+                grid-template-columns: 1fr;
+                align-content: start;
+                min-height: 0;
+                padding-top: var(--bay-clearance);
+                width: calc(100% - 24px);
+            }
+
+            html[data-theme="miuix-bay"] .bay-left-spacer {
+                display: none;
+            }
+
+            html[data-theme="miuix-bay"] .bay-card {
+                transform: none !important;
+            }
+
+            html[data-theme="miuix-bay"] .bay-scroll-cue {
+                display: none;
+            }
+
+            html[data-theme="miuix-bay"] .bay-still img {
+                inset: auto;
+                top: 56px;
+                left: 4px;
+                width: max(100%, calc(var(--bay-clearance) * 1.78));
+                height: auto;
+            }
+        }
+
+        @media (max-width: 620px) {
+            html[data-theme="miuix-bay"] .topbar {
+                top: calc(8px + env(safe-area-inset-top, 0px));
+                width: calc(100% - 24px);
+                border-radius: 22px;
+            }
+
+            html[data-theme="miuix-bay"] .bay-identity {
+                padding: 24px 22px;
+            }
+
+            html[data-theme="miuix-bay"] .bay-identity h1 {
+                font-size: 1.8rem;
+            }
+
+            html[data-theme="miuix-bay"] .bay-cta-row {
+                flex-direction: column;
+            }
+
+            html[data-theme="miuix-bay"] .bay-hud {
+                padding: 14px 16px;
+            }
+
+            html[data-theme="miuix-bay"] .bay-label-right {
+                gap: 5px;
             }
         }
 
@@ -3391,6 +4023,68 @@
     <div class="ambient ambient-b" aria-hidden="true"></div>
     <div class="scanlines" aria-hidden="true"></div>
 
+    <section class="bay-hero" id="bayHero" aria-label="灯塔海湾首屏" aria-hidden="true">
+        <div class="bay-scene" id="bayScene">
+            <canvas class="bay-canvas" id="bayCanvas"></canvas>
+            <div class="bay-still" id="bayStill" hidden aria-hidden="true">
+                <img class="bay-still-base" id="bayStillBase" alt="">
+                <img class="bay-still-lit" id="bayStillLit" alt="">
+            </div>
+        </div>
+
+        <div class="bay-overlay">
+            <div class="bay-left-spacer" aria-hidden="true"></div>
+            <div class="bay-panel-col">
+                <div class="bay-card bay-hud" id="bayHud">
+                    <div class="bay-hud-top">
+                        <button class="bay-hud-toggle" id="bayHudToggle" type="button" aria-expanded="false" aria-controls="bayHudDrawer">
+                            <span class="bay-sun-badge" aria-hidden="true">
+                                <svg id="baySunIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                                <svg id="bayMoonIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                            </span>
+                            <span class="bay-hud-titles">
+                                <span class="bay-hud-title">灯塔</span>
+                                <span class="bay-hud-status" id="bayHudStatus">已开启 · 82%</span>
+                            </span>
+                            <svg class="bay-hud-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                        </button>
+                        <button class="bay-switch" id="bayLitSwitch" type="button" role="switch" aria-checked="true" aria-label="灯塔开关"></button>
+                    </div>
+                    <div class="bay-drawer" id="bayHudDrawer">
+                        <div class="bay-drawer-inner">
+                            <div class="bay-controls">
+                                <div class="bay-label-row">
+                                    <span>灯光亮度</span>
+                                    <span class="bay-label-right"><span id="bayBrightnessValue">82%</span><button class="bay-mini-btn" id="bayBrightnessReset" type="button" hidden>重置</button></span>
+                                </div>
+                                <input class="bay-range" id="bayBrightnessRange" type="range" min="0" max="100" step="1" value="82" aria-label="灯塔亮度">
+                                <div class="bay-label-row">
+                                    <span>场景时间</span>
+                                    <span class="bay-label-right">
+                                        <button class="bay-mini-btn" id="bayCycleBtn" type="button" aria-pressed="false">流转</button>
+                                        <button class="bay-mini-btn" id="bayTimeResetBtn" type="button" hidden>当前时间</button>
+                                        <span id="bayTimeValue">15:30</span>
+                                    </span>
+                                </div>
+                                <input class="bay-range" id="bayTimeRange" type="range" min="0" max="1439" step="1" value="930" aria-label="场景时间">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bay-card bay-identity" id="bayIdentity">
+                    <h1>Yujian 遇见</h1>
+                    <p>开发资源 · 实用工具索引。看潮起潮落，也顺手找到趁手的工具。</p>
+                    <div class="bay-cta-row">
+                        <button class="bay-cta bay-cta-primary" id="baySearchBtn" type="button">搜索工具</button>
+                        <button class="bay-cta bay-cta-secondary" id="bayRandomBtn" type="button">随机逛逛 ↗</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <a class="bay-scroll-cue" href="#bayTools">向下探索工具 ↓</a>
+    </section>
+
     <nav class="topbar" aria-label="首页导航">
         <a class="brand" href="./index.html" aria-label="返回 Yujian 遇见首页">
             <span class="brand-mark" aria-hidden="true">YJ</span>
@@ -3414,10 +4108,15 @@
                     </svg>
                 </button>
                 <div class="theme-menu" id="themeMenu" role="menu" aria-label="选择界面主题">
-                    <div class="theme-menu-head"><span>界面主题</span><span>26 THEMES</span></div>
+                    <div class="theme-menu-head"><span>界面主题</span><span>27 THEMES</span></div>
                     <button class="theme-option" type="button" role="menuitemradio" aria-checked="false" data-theme-option="miuix" style="--swatch-a:#3482ff;--swatch-b:#ebeff6">
                         <i class="theme-swatch" aria-hidden="true"></i>
                         <span class="theme-option-copy"><strong>Miuix 极简</strong><small>MIUIX · HyperOS 蓝白毛玻璃</small></span>
+                        <span class="theme-check" aria-hidden="true">✓</span>
+                    </button>
+                    <button class="theme-option" type="button" role="menuitemradio" aria-checked="false" data-theme-option="miuix-bay" style="--swatch-a:#3482ff;--swatch-b:#10203d">
+                        <i class="theme-swatch" aria-hidden="true"></i>
+                        <span class="theme-option-copy"><strong>灯塔海湾</strong><small>MIUIX BAY · 3D 昼夜海湾</small></span>
                         <span class="theme-check" aria-hidden="true">✓</span>
                     </button>
                     <button class="theme-option" type="button" role="menuitemradio" aria-checked="false" data-theme-option="eink-paper" style="--swatch-a:#f4f1ea;--swatch-b:#161616">
@@ -3550,7 +4249,7 @@
         </div>
     </nav>
 
-    <section class="toolbar" aria-label="工具搜索与分类">
+    <section class="toolbar" id="bayTools" aria-label="工具搜索与分类">
         <div class="command-center">
             <div class="command-head">
                 <span><strong>工具检索</strong></span>
@@ -4049,7 +4748,8 @@
             'arcade-pixel': { label: '8-Bit 街机厅', color: '#120f24' },
             'zen-washi': { label: '和风竹纸禅意', color: '#f6f4ee' },
             'aurora-bento': { label: '极光便当网格', color: '#070b14' },
-            miuix: { label: 'Miuix 极简', color: '#ebeff6' }
+            miuix: { label: 'Miuix 极简', color: '#ebeff6' },
+            'miuix-bay': { label: '灯塔海湾', color: '#ebeff6' }
         };
 
         let currentCat = 'all';
@@ -4057,6 +4757,8 @@
 
         toolCount.textContent = String(cards.length);
         visibleCount.textContent = String(cards.length);
+
+        let bayController = null;
 
         function applyTheme(theme, persist = true) {
             const nextTheme = THEMES[theme] ? theme : 'cyber';
@@ -4075,6 +4777,8 @@
                     localStorage.setItem(THEME_KEY, nextTheme);
                 } catch (_) {}
             }
+
+            syncBayMode(nextTheme);
         }
 
         function setThemeMenu(open) {
@@ -4172,6 +4876,484 @@
                 applyFilter();
             });
         });
+
+        function syncBayMode(theme) {
+            if (!bayController) bayController = createBayController();
+            bayController.setActive(theme === 'miuix-bay');
+        }
+
+        function createBayController() {
+            const hero = document.getElementById('bayHero');
+            const canvas = document.getElementById('bayCanvas');
+            const still = document.getElementById('bayStill');
+            const stillBase = document.getElementById('bayStillBase');
+            const stillLit = document.getElementById('bayStillLit');
+            const hud = document.getElementById('bayHud');
+            const identity = document.getElementById('bayIdentity');
+            const hudToggle = document.getElementById('bayHudToggle');
+            const hudDrawer = document.getElementById('bayHudDrawer');
+            const hudStatus = document.getElementById('bayHudStatus');
+            const litSwitch = document.getElementById('bayLitSwitch');
+            const sunIcon = document.getElementById('baySunIcon');
+            const moonIcon = document.getElementById('bayMoonIcon');
+            const brightnessRange = document.getElementById('bayBrightnessRange');
+            const brightnessValue = document.getElementById('bayBrightnessValue');
+            const brightnessReset = document.getElementById('bayBrightnessReset');
+            const timeRange = document.getElementById('bayTimeRange');
+            const timeValue = document.getElementById('bayTimeValue');
+            const cycleBtn = document.getElementById('bayCycleBtn');
+            const timeResetBtn = document.getElementById('bayTimeResetBtn');
+            const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+            const BAY_VARS = [
+                '--accent', '--accent-rgb', '--text', '--text-secondary', '--text-muted', '--border', 'color-scheme',
+                '--bay-page-bg', '--bay-card-bg', '--bay-card-hover', '--bay-field-bg', '--bay-glass-bg', '--bay-glass-color',
+                '--bay-glass-muted', '--bay-glass-border', '--bay-menu-bg', '--bay-border', '--bay-sky', '--bay-accent'
+            ];
+            const props = { lit: true, brightness: 82, atmosphere: 'day', hour: browserHour(), pointerX: 0, pointerY: 0 };
+            const GL_CONTEXT_ATTRS = { alpha: true, antialias: true, powerPreference: 'high-performance', premultipliedAlpha: false };
+
+            let active = false;
+            let started = false;
+            let scene = null;
+            let loadPromise = null;
+            let fallback = false;
+            let sceneReady = false;
+            let frame = 0;
+            let previous = 0;
+            let sizePending = true;
+            let width = 0;
+            let height = 0;
+            let visible = true;
+            let cycling = false;
+            let cycleStart = 0;
+            let cycleFrame = 0;
+            let liveTime = true;
+            let paletteStamp = '';
+            let uiMinute = -1;
+            let stillToken = 0;
+
+            function clamp01(v) {
+                return Math.max(0, Math.min(1, v));
+            }
+
+            function smoothstep(a, b, x) {
+                const t = clamp01((x - a) / (b - a));
+                return t * t * (3 - 2 * t);
+            }
+
+            function lerpRgb(a, b, t) {
+                return [0, 1, 2].map(i => Math.round(a[i] + (b[i] - a[i]) * t));
+            }
+
+            function toHex([r, g, b]) {
+                return `#${((1 << 24) | (r << 16) | (g << 8) | b).toString(16).slice(1)}`;
+            }
+
+            function browserHour() {
+                const now = new Date();
+                return now.getHours() + now.getMinutes() / 60;
+            }
+
+            function sampleSkyHex(hour) {
+                const h = ((hour % 24) + 24) % 24;
+                const daylight = smoothstep(6.25, 8.5, h) * (1 - smoothstep(16.25, 18.25, h));
+                const night = 1 - smoothstep(4.5, 6.25, h) + smoothstep(18.75, 20.5, h);
+                const twilight = h < 12 ? [66, 103, 172] : [65, 69, 128];
+                const sky = lerpRgb(lerpRgb(twilight, [40, 123, 215], daylight), [8, 14, 41], night);
+                return toHex(sky);
+            }
+
+            function sampleDayTheme(hour) {
+                const h = ((hour % 24) + 24) % 24;
+                const light = h >= 7.0 && h < 17.35;
+                const accent = (h >= 5.0 && h < 7.0) || (h >= 17.35 && h < 19.75) ? '#e69138' : '#3482ff';
+                if (light) {
+                    const toMidday = smoothstep(7.0, 9.75, h);
+                    const toAfternoon = smoothstep(14.5, 17.35, h);
+                    let bg = lerpRgb([237, 233, 228], [235, 239, 246], toMidday);
+                    if (toAfternoon > 0) bg = lerpRgb(bg, [238, 233, 225], toAfternoon);
+                    return { isLight: true, bgPage: toHex(bg), accent };
+                }
+                let bg = [10, 16, 32];
+                if (h >= 17.35 && h < 20.75) {
+                    bg = lerpRgb([23, 20, 40], [10, 16, 32], smoothstep(17.75, 20.6, h));
+                } else if (h >= 4.25 && h < 7.0) {
+                    bg = lerpRgb([10, 16, 32], [25, 21, 41], smoothstep(4.5, 6.75, h));
+                }
+                return { isLight: false, bgPage: toHex(bg), accent };
+            }
+
+            function applyPalette(force = false) {
+                const theme = sampleDayTheme(props.hour);
+                const stamp = `${Math.round(props.hour * 30)}`;
+                if (!force && stamp === paletteStamp) return;
+                paletteStamp = stamp;
+                const vars = {
+                    '--bay-page-bg': theme.bgPage,
+                    '--bay-card-bg': theme.isLight ? '#ffffff' : '#111a2e',
+                    '--bay-card-hover': theme.isLight ? '#ffffff' : '#18243e',
+                    '--bay-field-bg': theme.isLight ? 'rgba(235, 240, 250, 0.9)' : 'rgba(255, 255, 255, 0.08)',
+                    '--bay-glass-bg': theme.isLight ? 'rgba(255, 255, 255, 0.66)' : 'rgba(18, 26, 46, 0.56)',
+                    '--bay-glass-color': theme.isLight ? '#141c2e' : '#f6f8ff',
+                    '--bay-glass-muted': theme.isLight ? 'rgba(20, 28, 46, 0.62)' : 'rgba(226, 234, 255, 0.68)',
+                    '--bay-glass-border': theme.isLight ? 'rgba(255, 255, 255, 0.72)' : 'rgba(255, 255, 255, 0.14)',
+                    '--bay-menu-bg': theme.isLight ? '#ffffff' : '#162038',
+                    '--bay-border': theme.isLight ? 'rgba(20, 28, 46, 0.07)' : 'rgba(255, 255, 255, 0.1)',
+                    '--bay-sky': sampleSkyHex(props.hour),
+                    '--bay-accent': theme.accent,
+                    '--accent': theme.accent,
+                    '--accent-rgb': theme.accent === '#e69138' ? '230, 145, 56' : '52, 130, 255',
+                    '--text': theme.isLight ? '#141c2e' : '#f6f8ff',
+                    '--text-secondary': theme.isLight ? 'rgba(20, 28, 46, 0.68)' : 'rgba(226, 234, 255, 0.72)',
+                    '--text-muted': theme.isLight ? 'rgba(20, 28, 46, 0.46)' : 'rgba(226, 234, 255, 0.48)',
+                    '--border': theme.isLight ? 'rgba(20, 28, 46, 0.07)' : 'rgba(255, 255, 255, 0.1)',
+                    'color-scheme': theme.isLight ? 'light' : 'dark'
+                };
+                for (const [name, value] of Object.entries(vars)) root.style.setProperty(name, value);
+                if (active) metaThemeColor.setAttribute('content', theme.bgPage);
+            }
+
+            function periodLabel(hour) {
+                const h = ((hour % 24) + 24) % 24;
+                if (h >= 5 && h < 7) return '黎明';
+                if (h >= 7 && h < 17.35) return '白天';
+                if (h >= 17.35 && h < 19.5) return '黄昏';
+                return '夜晚';
+            }
+
+            function syncTimeUi() {
+                const minutes = Math.round(props.hour * 60) % 1440;
+                const hh = String(Math.floor(minutes / 60)).padStart(2, '0');
+                const mm = String(minutes % 60).padStart(2, '0');
+                timeRange.value = String(minutes);
+                timeRange.style.setProperty('--p', `${(props.hour / 24) * 100}%`);
+                timeValue.textContent = `${hh}:${mm} · ${periodLabel(props.hour)}`;
+                sunIcon.hidden = props.hour < 5 || props.hour >= 18.5;
+                moonIcon.hidden = !sunIcon.hidden;
+            }
+
+            function syncControls() {
+                const pct = Math.round(props.brightness);
+                hudStatus.textContent = `${props.lit ? '已开启' : '已关闭'} · ${pct}%`;
+                litSwitch.setAttribute('aria-checked', String(props.lit));
+                brightnessRange.value = String(pct);
+                brightnessRange.style.setProperty('--p', `${pct}%`);
+                brightnessValue.textContent = `${pct}%`;
+                brightnessReset.hidden = pct === 82;
+                timeResetBtn.hidden = liveTime && !cycling;
+                cycleBtn.textContent = cycling ? '暂停流转' : '昼夜流转';
+                cycleBtn.classList.toggle('active', cycling);
+                cycleBtn.setAttribute('aria-pressed', String(cycling));
+                uiMinute = Math.round(props.hour * 60) % 1440;
+                syncTimeUi();
+                updateStill();
+            }
+
+            function preloadImage(src) {
+                return new Promise(resolve => {
+                    const img = new Image();
+                    img.onload = () => {
+                        if (img.decode) img.decode().then(resolve, resolve);
+                        else resolve();
+                    };
+                    img.onerror = resolve;
+                    img.src = src;
+                });
+            }
+
+            function updateStill() {
+                if (!fallback || !active) return;
+                const h = ((props.hour % 24) + 24) % 24;
+                const mode = h >= 5 && h < 7 ? 'dawn' : h >= 7 && h < 17.35 ? 'day' : h >= 17.35 && h < 19.5 ? 'dusk' : 'night';
+                stillLit.style.opacity = props.lit ? (props.brightness / 100).toFixed(3) : '0';
+                if (stillBase.dataset.mode === mode) return;
+                const baseSrc = `./assets/lighthouse/bay/${mode}.webp`;
+                const litSrc = `./assets/lighthouse/bay/${mode}-lit.webp`;
+                const token = ++stillToken;
+                Promise.all([preloadImage(baseSrc), preloadImage(litSrc)]).then(() => {
+                    if (token !== stillToken || stillBase.dataset.mode === mode) return;
+                    stillBase.src = baseSrc;
+                    stillLit.src = litSrc;
+                    stillBase.dataset.mode = mode;
+                });
+            }
+
+            function enterFallback() {
+                fallback = true;
+                if (frame) {
+                    cancelAnimationFrame(frame);
+                    frame = 0;
+                }
+                canvas.style.visibility = 'hidden';
+                still.hidden = false;
+                updateStill();
+            }
+
+            function clearance() {
+                return window.innerWidth <= 920 ? Math.min(Math.max(280, window.innerWidth * 0.76), 480) : 0;
+            }
+
+            function requestDraw(force = false) {
+                if (!active || !scene || !width || !visible || document.hidden) return;
+                if (force && frame) {
+                    cancelAnimationFrame(frame);
+                    frame = 0;
+                }
+                if (!frame) frame = requestAnimationFrame(tick);
+            }
+
+            function resize() {
+                const w = canvas.clientWidth;
+                const h = canvas.clientHeight;
+                if (!w || !h) return;
+                width = w;
+                height = h;
+                sizePending = true;
+                requestDraw(true);
+            }
+
+            function tick(now) {
+                frame = 0;
+                if (!active || !scene || !width || !visible || document.hidden) return;
+                const stillFrame = motionQuery.matches && !cycling;
+                let resized = false;
+                if (sizePending) {
+                    scene.budget.reset();
+                    scene.resize(width, height, clearance(), 0);
+                    sizePending = false;
+                    resized = true;
+                    previous = now;
+                }
+                if (resized || stillFrame || scene.budget.due(now)) {
+                    const dt = Math.max(0, Math.min((now - previous) / 1000, 0.1));
+                    previous = now;
+                    scene.render(dt, stillFrame);
+                    if (!sceneReady) {
+                        sceneReady = true;
+                        fallback = false;
+                        still.hidden = true;
+                        canvas.style.visibility = 'visible';
+                    }
+                }
+                if (!stillFrame) frame = requestAnimationFrame(tick);
+            }
+
+            function startScene() {
+                if (started) return;
+                started = true;
+                fallback = true;
+                canvas.style.visibility = 'hidden';
+                still.hidden = false;
+                updateStill();
+                if (!canvas.getContext('webgl2', GL_CONTEXT_ATTRS)) return;
+
+                loadPromise = loadPromise || new Promise((resolve, reject) => {
+                    const script = document.createElement('script');
+                    script.src = './assets/lighthouse/lighthouse-scene.js';
+                    script.onload = () => resolve(window.YjLighthouse);
+                    script.onerror = () => reject(new Error('灯塔场景脚本加载失败'));
+                    document.head.appendChild(script);
+                });
+
+                loadPromise.then(bundle => {
+                    scene = bundle.createScene(canvas, props);
+                    previous = performance.now();
+                    resize();
+                    requestDraw(true);
+                }).catch(err => {
+                    console.warn(err);
+                    enterFallback();
+                });
+            }
+
+            function cycleTick(now) {
+                if (!active || !cycling) {
+                    cycleFrame = 0;
+                    return;
+                }
+                props.hour = (Math.max(0, now - cycleStart) % 40000) / 40000 * 24;
+                applyPalette();
+                const currentMinute = Math.round(props.hour * 60) % 1440;
+                if (currentMinute !== uiMinute) {
+                    uiMinute = currentMinute;
+                    syncTimeUi();
+                    updateStill();
+                }
+                requestDraw();
+                cycleFrame = requestAnimationFrame(cycleTick);
+            }
+
+            function startCycle() {
+                if (cycleFrame) cancelAnimationFrame(cycleFrame);
+                cycleStart = performance.now() - (props.hour / 24) * 40000;
+                cycleFrame = requestAnimationFrame(cycleTick);
+            }
+
+            function stopCycle() {
+                if (cycleFrame) cancelAnimationFrame(cycleFrame);
+                cycleFrame = 0;
+            }
+
+            hudToggle.addEventListener('click', () => {
+                const open = !hudDrawer.classList.contains('open');
+                hudDrawer.classList.toggle('open', open);
+                hudToggle.setAttribute('aria-expanded', String(open));
+            });
+
+            litSwitch.addEventListener('click', () => {
+                props.lit = !props.lit;
+                if (props.lit && props.brightness === 0) props.brightness = 65;
+                syncControls();
+                requestDraw(true);
+            });
+
+            brightnessRange.addEventListener('input', () => {
+                props.brightness = Number(brightnessRange.value);
+                props.lit = props.brightness > 0;
+                syncControls();
+                requestDraw(true);
+            });
+
+            brightnessReset.addEventListener('click', () => {
+                props.brightness = 82;
+                props.lit = true;
+                syncControls();
+                requestDraw(true);
+            });
+
+            timeRange.addEventListener('input', () => {
+                stopCycle();
+                cycling = false;
+                liveTime = false;
+                props.hour = Number(timeRange.value) / 60;
+                applyPalette(true);
+                syncControls();
+                requestDraw(true);
+            });
+
+            cycleBtn.addEventListener('click', () => {
+                cycling = !cycling;
+                if (cycling) {
+                    liveTime = false;
+                    startCycle();
+                } else {
+                    stopCycle();
+                }
+                syncControls();
+            });
+
+            timeResetBtn.addEventListener('click', () => {
+                stopCycle();
+                cycling = false;
+                liveTime = true;
+                props.hour = browserHour();
+                applyPalette(true);
+                syncControls();
+                requestDraw(true);
+            });
+
+            document.getElementById('baySearchBtn').addEventListener('click', () => {
+                document.getElementById('bayTools').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                setTimeout(() => searchInput.focus({ preventScroll: true }), 450);
+            });
+
+            document.getElementById('bayRandomBtn').addEventListener('click', () => {
+                const pool = Array.from(cards).filter(card => !card.classList.contains('hidden'));
+                if (pool.length) window.location.href = pool[Math.floor(Math.random() * pool.length)].href;
+            });
+
+            hero.addEventListener('pointermove', event => {
+                if (event.pointerType === 'touch' || window.innerWidth <= 920) return;
+                const nx = (event.clientX / window.innerWidth) * 2 - 1;
+                const ny = (event.clientY / window.innerHeight) * 2 - 1;
+                props.pointerX = nx;
+                props.pointerY = ny;
+                const rotX = (-ny * 2.4).toFixed(2);
+                const rotY = (nx * 3.2).toFixed(2);
+                hud.style.transform = `perspective(1100px) rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+                identity.style.transform = `perspective(1100px) rotateX(${(ny * -1.8).toFixed(2)}deg) rotateY(${(nx * 2.6).toFixed(2)}deg)`;
+                requestDraw();
+            });
+
+            hero.addEventListener('pointerleave', () => {
+                props.pointerX = 0;
+                props.pointerY = 0;
+                hud.style.transform = '';
+                identity.style.transform = '';
+                requestDraw();
+            });
+
+            canvas.addEventListener('webglcontextlost', event => {
+                event.preventDefault();
+                enterFallback();
+            });
+
+            canvas.addEventListener('webglcontextrestored', () => {
+                fallback = true;
+                still.hidden = false;
+                sizePending = true;
+                updateStill();
+                requestDraw(true);
+            });
+
+            new ResizeObserver(() => {
+                if (active) resize();
+            }).observe(canvas);
+
+            new IntersectionObserver(entries => {
+                visible = entries[0].isIntersecting;
+                if (visible) requestDraw(true);
+            }, { threshold: 0.02 }).observe(hero);
+
+            document.addEventListener('visibilitychange', () => {
+                if (!document.hidden) {
+                    if (active && cycling && !cycleFrame) startCycle();
+                    requestDraw(true);
+                } else {
+                    stopCycle();
+                }
+            });
+
+            motionQuery.addEventListener('change', () => requestDraw(true));
+
+            setInterval(() => {
+                if (active && liveTime && !cycling) {
+                    props.hour = browserHour();
+                    applyPalette();
+                    syncTimeUi();
+                    updateStill();
+                    requestDraw(true);
+                }
+            }, 30000);
+
+            return {
+                setActive(next) {
+                    if (active === next) return;
+                    active = next;
+                    hero.setAttribute('aria-hidden', String(!next));
+                    if (next) {
+                        applyPalette(true);
+                        syncControls();
+                        startScene();
+                        requestAnimationFrame(() => {
+                            resize();
+                            requestDraw(true);
+                        });
+                        if (cycling && !cycleFrame) startCycle();
+                    } else {
+                        if (frame) {
+                            cancelAnimationFrame(frame);
+                            frame = 0;
+                        }
+                        stopCycle();
+                        hud.style.transform = '';
+                        identity.style.transform = '';
+                        for (const name of BAY_VARS) root.style.removeProperty(name);
+                    }
+                }
+            };
+        }
     </script>
 </body>
 
